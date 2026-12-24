@@ -80,14 +80,14 @@ button:disabled{opacity:.4;cursor:not-allowed}
 @keyframes m5{0%,100%{transform:translate3d(0,0,0) rotate(0)}50%{transform:translate3d(0,-18px,0) rotate(3deg)}}
 .hold-hint{text-align:center;font-size:11.5px;color:var(--muted);margin-bottom:10px}
 
-/* Carousel & Live Drag Alternation */
+/* Carousel Smooth GPU Alternation */
 .carousel-meta{display:flex;justify-content:center;gap:18px;flex-wrap:wrap;max-width:420px;margin:0 auto 10px;padding:6px 14px;border:1px solid var(--line);border-radius:999px;background:rgba(15,28,22,.5);font-size:12.5px;color:var(--muted)}
 .carousel-meta strong{color:var(--ink)}
 .carousel-wrap{position:relative;height:316px;width:100%;max-width:740px;margin:0 auto;overflow:hidden;display:flex;align-items:center;justify-content:center;perspective:1100px;touch-action:pan-y;user-select:none;-webkit-user-select:none}
-.c-card{position:absolute;width:162px;height:270px;cursor:pointer;transform-style:preserve-3d;-webkit-transform-style:preserve-3d;transition:transform .38s cubic-bezier(.22,.8,.28,1),opacity .28s ease;will-change:transform,opacity}
+.c-card{position:absolute;width:162px;height:270px;cursor:pointer;transform-style:preserve-3d;-webkit-transform-style:preserve-3d;transition:transform .26s cubic-bezier(.22,.8,.28,1),opacity .2s ease;will-change:transform,opacity}
 .c-card.dragging{transition:none !important}
 .c-card.tap-feedback{transform:scale(.965) !important}
-.c-card-inner{position:relative;width:100%;height:100%;transform-style:preserve-3d;-webkit-transform-style:preserve-3d;transition:transform .68s cubic-bezier(.22,.8,.28,1)}
+.c-card-inner{position:relative;width:100%;height:100%;transform-style:preserve-3d;-webkit-transform-style:preserve-3d;transition:transform .62s cubic-bezier(.22,.8,.28,1)}
 .c-card.flipped .c-card-inner{transform:rotateY(180deg)}
 .c-face{position:absolute;inset:0;border-radius:12px;backface-visibility:hidden;-webkit-backface-visibility:hidden;overflow:hidden;border:1px solid var(--sage);background:var(--card)}
 .c-back{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px}
@@ -109,7 +109,7 @@ button:disabled{opacity:.4;cursor:not-allowed}
 .slot.filled{border-style:solid;border-color:var(--sage);background:rgba(143,166,150,.12);color:var(--ink)}
 .consult-img{display:block;width:100%;max-width:540px;margin:16px auto 0;border-radius:12px}
 .wechat-box{margin:20px auto 0;max-width:540px;padding:22px;border:1px solid var(--line);border-radius:14px;background:var(--card);text-align:center}
-.wechat-box p{color:var(--muted);font-size:13.5px;margin:10px 0}
+.wechat-box p{color:var(--muted);font-size:13.5px;margin:8px 0}
 .copy-msg{font-size:12px;color:var(--sage);min-height:18px;margin-top:8px}
 @media(max-width:620px){
   .grid,.slots{grid-template-columns:1fr}
@@ -260,8 +260,11 @@ button:disabled{opacity:.4;cursor:not-allowed}
         </div>
       </div>
       <div class="wechat-box">
-        <h3 style="margin:0;font:normal 22px Georgia,serif">你的专属咨询入口已开启 ✦</h3>
-        <p>感谢你选择 Lyra Tarot Studio。请添加微信 kxy945770125，发送你的订单信息，即可继续后续专属咨询。您已支付的定金将在后续正式咨询费中全额抵扣</p>
+        <h3 style="margin:0 0 12px;font:normal 22px Georgia,serif">你的专属咨询入口已开启 ✦</h3>
+        <p>感谢你选择Lyra Tarot Studio。</p>
+        <p>请添加微信 kxy945770125，发送你的订单信息，即可继续后续专属咨询。</p>
+        <p>您已支付的定金将在后续正式咨询费中全额抵扣</p>
+        <p style="color:var(--ink)">期待与您相遇</p>
         <button class="btn primary" id="copyWechat" type="button">复制微信号，添加咨询</button>
         <div class="copy-msg" id="copyMsg"></div>
       </div>
@@ -383,9 +386,10 @@ $("backBtn").onclick=()=>setStep(Math.max(1,state.step-1));
 
 function cardUrl(card){return "https://commons.wikimedia.org/wiki/Special:FilePath/"+encodeURIComponent(card.file)+"?width=420";}
 
-/* ---------- Shuffle Stack Long-Press + Carousel ---------- */
+/* ---------- Shuffle Stack Long-Press + Smooth Pooled Carousel ---------- */
 const TAP_MAX_MS = 280, TAP_MAX_MOVE = 10, LONG_PRESS_MS = 550;
 let ptr = null, pickLock = false, swipeCooldown = false, holdTimer = null, holdTriggered = false;
+let cardNodes = [];
 
 function initDeckPool(){
   const arr = deck.map((c, idx) => ({ ...c, cardNo: idx + 1 }));
@@ -415,14 +419,15 @@ function startShuffle(){
     $("drawStatus").textContent = "已洗牌，左右滑动或短按牌面选牌";
     $("holdHint").textContent = "可再次长按牌叠重新洗牌";
     $("carouselBox").classList.remove("hidden");
-    renderCarousel(0, false);
+    mountCarouselPool();
+    applyCarouselPositions(0, false);
   }, 1400);
 }
 
 $("shuffleBtn").onclick = startShuffle;
 
 const shuffleStage = $("shuffleStage");
-shuffleStage.addEventListener("pointerdown", e => {
+shuffleStage.addEventListener("pointerdown", () => {
   if(state.shuffling) return;
   holdTriggered = false;
   clearTimeout(holdTimer);
@@ -479,7 +484,8 @@ function selectCurrentCard(slot){
   const el = $(`s${order}`);
   el.classList.add("filled");
   el.textContent = `0${order+1} ${POS[order]}：第${card.cardNo}张 ${card.cn}（${reversed ? "逆位" : "正位"}）`;
-  renderCarousel(0, false);
+  syncCardFaces();
+  updatePickControls();
   if(state.picked.length === 3){
     $("drawStatus").textContent = "三张牌已选定";
     $("nextBtn").classList.remove("hidden");
@@ -487,81 +493,116 @@ function selectCurrentCard(slot){
   setTimeout(() => { pickLock = false; }, 180);
 }
 
-function bindCardTap(el, index, isCenter){
-  el.addEventListener("pointerdown", e => {
-    if(e.pointerType === "mouse" && e.button !== 0) return;
-    ptr = { id: e.pointerId, x: e.clientX, y: e.clientY, t: performance.now(), moved: false };
-    if(isCenter) el.classList.add("tap-feedback");
-  });
-  el.addEventListener("pointermove", e => {
-    if(!ptr || ptr.id !== e.pointerId) return;
-    if(Math.hypot(e.clientX - ptr.x, e.clientY - ptr.y) > TAP_MAX_MOVE){
-      ptr.moved = true;
-      el.classList.remove("tap-feedback");
-    }
-  });
-  const finish = () => {
-    el.classList.remove("tap-feedback");
-    if(!ptr) return;
-    const dt = performance.now() - ptr.t;
-    const moved = ptr.moved;
-    ptr = null;
-    if(swipeCooldown || moved || dt > TAP_MAX_MS) return;
-    if(index !== state.center){
-      state.center = index;
-      renderCarousel(0, false);
-    }else if(isCenter){
-      selectCurrentCard(index);
-    }
-  };
-  el.addEventListener("pointerup", finish);
-  el.addEventListener("pointercancel", () => { el.classList.remove("tap-feedback"); ptr = null; });
-}
-
-function renderCarousel(dragOffsetPx = 0, isDragging = false){
+function mountCarouselPool(){
   const wrap = $("cWrap");
   wrap.innerHTML = "";
+  cardNodes = [];
+  const isMobile = window.innerWidth <= 620;
+  const logoSize = isMobile ? 54 : 64;
+
+  for(let slot = 0; slot < state.pool.length; slot++){
+    const card = state.pool[slot];
+    const el = document.createElement("div");
+    el.className = "c-card";
+    el.innerHTML = `
+      <div class="c-card-inner">
+        <div class="c-face c-back">
+          ${unifiedLogoSvg(logoSize)}
+          <div class="c-num">第${card.cardNo}张</div>
+        </div>
+        <div class="c-face c-front">
+          <img loading="lazy" src="${cardUrl(card)}" alt="${card.cn}">
+          <div class="c-cap">
+            <strong>${card.cn}</strong>
+            <span class="front-num">第${card.cardNo}张</span>
+          </div>
+        </div>
+      </div>`;
+
+    el.addEventListener("pointerdown", e => {
+      if(e.pointerType === "mouse" && e.button !== 0) return;
+      ptr = { id: e.pointerId, x: e.clientX, y: e.clientY, t: performance.now(), moved: false, slot };
+      if(slot === state.center) el.classList.add("tap-feedback");
+    });
+    el.addEventListener("pointermove", e => {
+      if(!ptr || ptr.id !== e.pointerId) return;
+      if(Math.hypot(e.clientX - ptr.x, e.clientY - ptr.y) > TAP_MAX_MOVE){
+        ptr.moved = true;
+        el.classList.remove("tap-feedback");
+      }
+    });
+    const finish = () => {
+      el.classList.remove("tap-feedback");
+      if(!ptr || ptr.slot !== slot) return;
+      const dt = performance.now() - ptr.t;
+      const moved = ptr.moved;
+      ptr = null;
+      if(swipeCooldown || moved || dt > TAP_MAX_MS) return;
+      if(slot !== state.center){
+        state.center = slot;
+        applyCarouselPositions(0, false);
+      }else{
+        selectCurrentCard(slot);
+      }
+    };
+    el.addEventListener("pointerup", finish);
+    el.addEventListener("pointercancel", () => { el.classList.remove("tap-feedback"); ptr = null; });
+
+    wrap.appendChild(el);
+    cardNodes.push(el);
+  }
+  syncCardFaces();
+}
+
+function syncCardFaces(){
+  cardNodes.forEach((el, slot) => {
+    const card = state.pool[slot];
+    const pickedObj = state.picked.find(p => p.slot === slot);
+    el.classList.toggle("flipped", Boolean(pickedObj));
+    const front = el.querySelector(".c-front");
+    const capSpan = el.querySelector(".front-num");
+    front.classList.toggle("reversed", Boolean(pickedObj?.reversed));
+    capSpan.textContent = `第${card.cardNo}张 · ${pickedObj ? (pickedObj.reversed ? "逆位" : "正位") : ""}`;
+    let badge = el.querySelector(".c-badge");
+    if(pickedObj){
+      if(!badge){ badge = document.createElement("div"); badge.className = "c-badge"; el.appendChild(badge); }
+      badge.textContent = `已选 ${pickedObj.order + 1}`;
+    }else if(badge){
+      badge.remove();
+    }
+  });
+}
+
+function applyCarouselPositions(dragOffsetPx = 0, isDragging = false){
+  if(!cardNodes.length) return;
   const isMobile = window.innerWidth <= 620;
   const stepX = isMobile ? 74 : 96;
   const shiftIdx = -dragOffsetPx / stepX;
 
-  state.pool.forEach((card, i) => {
-    const rawD = i - state.center + shiftIdx;
-    if(Math.abs(rawD) > 4.4) return;
+  cardNodes.forEach((el, slot) => {
+    const rawD = slot - state.center + shiftIdx;
+    if(Math.abs(rawD) > 4.2){
+      if(!el.classList.contains("hidden")) el.classList.add("hidden");
+      return;
+    }
+    el.classList.remove("hidden");
+    el.classList.toggle("dragging", isDragging);
     const absD = Math.abs(rawD);
-    const pickedObj = state.picked.find(p => p.slot === i);
-    const el = document.createElement("div");
-    el.className = "c-card" + (pickedObj ? " flipped" : "") + (isDragging ? " dragging" : "");
     el.style.zIndex = String(Math.max(1, Math.round(25 - absD * 4)));
-    el.style.opacity = String(Math.max(0.28, 1 - absD * 0.16));
+    el.style.opacity = String(Math.max(0.26, 1 - absD * 0.16));
     el.style.transform = `translate3d(${rawD * stepX}px, ${absD * 7}px, ${-absD * 58}px) rotateY(${-rawD * 7}deg) scale(${Math.max(0.62, 1 - absD * 0.11)})`;
-    el.innerHTML = `
-      <div class="c-card-inner">
-        <div class="c-face c-back">
-          ${unifiedLogoSvg(isMobile ? 54 : 64)}
-          <div class="c-num">第${card.cardNo}张</div>
-        </div>
-        <div class="c-face c-front${pickedObj?.reversed ? " reversed" : ""}">
-          <img src="${cardUrl(card)}" alt="${card.cn}">
-          <div class="c-cap">
-            <strong>${card.cn}</strong>
-            <span class="front-num">第${card.cardNo}张 · ${pickedObj ? (pickedObj.reversed ? "逆位" : "正位") : ""}</span>
-          </div>
-        </div>
-      </div>${pickedObj ? `<div class="c-badge">已选 ${pickedObj.order + 1}</div>` : ""}`;
-    bindCardTap(el, i, (i - state.center) === 0);
-    wrap.appendChild(el);
   });
   updatePickControls();
 }
 
-/* Live drag alternation + swipe snap */
-let touchStartX = 0, touchStartY = 0, dragging = false;
+/* Smooth 1-step swipe without skipping cards */
+let touchStartX = 0, touchStartY = 0, dragging = false, lastDragX = 0, rafId = 0;
 const cWrap = $("cWrap");
 cWrap.addEventListener("touchstart", e => {
   if(!state.pool.length) return;
   touchStartX = e.touches[0].clientX;
   touchStartY = e.touches[0].clientY;
+  lastDragX = 0;
   dragging = false;
 }, { passive: true });
 
@@ -572,34 +613,38 @@ cWrap.addEventListener("touchmove", e => {
   if(Math.abs(dx) > 10 && Math.abs(dx) > Math.abs(dy)){
     dragging = true;
     ptr = null;
-    renderCarousel(dx, true);
+    lastDragX = Math.max(-130, Math.min(130, dx));
+    if(!rafId){
+      rafId = requestAnimationFrame(() => {
+        rafId = 0;
+        applyCarouselPositions(lastDragX, true);
+      });
+    }
   }
 }, { passive: true });
 
-cWrap.addEventListener("touchend", e => {
+cWrap.addEventListener("touchend", () => {
   if(!state.pool.length) return;
-  const dx = e.changedTouches[0].clientX - touchStartX;
-  const dy = e.changedTouches[0].clientY - touchStartY;
-  const stepX = window.innerWidth <= 620 ? 74 : 96;
-  if(dragging && Math.abs(dx) > 26 && Math.abs(dx) > Math.abs(dy)){
+  if(rafId){ cancelAnimationFrame(rafId); rafId = 0; }
+  if(dragging && Math.abs(lastDragX) > 26){
     swipeCooldown = true;
-    const deltaSlots = Math.max(1, Math.min(5, Math.round(Math.abs(dx) / (stepX * 0.72))));
-    state.center = dx < 0
-      ? Math.min(state.pool.length - 1, state.center + deltaSlots)
-      : Math.max(0, state.center - deltaSlots);
-    renderCarousel(0, false);
-    setTimeout(() => { swipeCooldown = false; }, 220);
+    state.center = lastDragX < 0
+      ? Math.min(state.pool.length - 1, state.center + 1)
+      : Math.max(0, state.center - 1);
+    applyCarouselPositions(0, false);
+    setTimeout(() => { swipeCooldown = false; }, 160);
   }else if(dragging){
-    renderCarousel(0, false);
+    applyCarouselPositions(0, false);
   }
   dragging = false;
+  lastDragX = 0;
 }, { passive: true });
 
-$("prevBtn").onclick = () => { if(!state.pool.length) return; state.center = Math.max(0, state.center - 1); renderCarousel(0, false); };
-$("nextBtnCard").onclick = () => { if(!state.pool.length) return; state.center = Math.min(state.pool.length - 1, state.center + 1); renderCarousel(0, false); };
-$("slider").oninput = e => { if(!state.pool.length) return; state.center = +e.target.value; renderCarousel(0, false); };
+$("prevBtn").onclick = () => { if(!state.pool.length) return; state.center = Math.max(0, state.center - 1); applyCarouselPositions(0, false); };
+$("nextBtnCard").onclick = () => { if(!state.pool.length) return; state.center = Math.min(state.pool.length - 1, state.center + 1); applyCarouselPositions(0, false); };
+$("slider").oninput = e => { if(!state.pool.length) return; state.center = Math.max(0, Math.min(state.pool.length - 1, Math.round(+e.target.value))); applyCarouselPositions(0, false); };
 $("pickBtn").onclick = () => selectCurrentCard(state.center);
-window.addEventListener("resize", () => { if(state.pool.length && state.step === 5) renderCarousel(0, false); });
+window.addEventListener("resize", () => { if(state.pool.length && state.step === 5) applyCarouselPositions(0, false); });
 
 /* LY-YYYYDDMMXXX daily sequential code (localStorage only) */
 function nextCardCode(){
