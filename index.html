@@ -1,0 +1,1253 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>LYRA Tarot Consultation Studio · Cecilia</title>
+<style>
+:root{
+  --midnight:#0d1326;
+  --midnight-deep:#080c19;
+  --midnight-card:#141c36;
+  --midnight-panel:#121931;
+  --gold:#d4b47a;
+  --gold-soft:#e8d3a7;
+  --gold-dim:rgba(212,180,122,.28);
+  --pearl:#f6f3ee;
+  --pearl-muted:#b5b0a8;
+  --line:rgba(212,180,122,.22);
+  --shadow:0 22px 60px rgba(0,0,0,.48);
+  --radius:18px;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0;min-height:100%;background:radial-gradient(circle at 20% 0%,#1c274d 0%,var(--midnight) 46%,var(--midnight-deep) 100%);color:var(--pearl);font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","PingFang SC","Helvetica Neue","Microsoft YaHei",sans-serif;line-height:1.6;overflow-x:hidden}
+body::before{
+  content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
+  background-image:
+    radial-gradient(1.2px 1.2px at 12% 18%,rgba(246,243,238,.75) 50%,transparent 100%),
+    radial-gradient(1px 1px at 28% 72%,rgba(212,180,122,.7) 50%,transparent 100%),
+    radial-gradient(1.5px 1.5px at 54% 12%,rgba(246,243,238,.8) 50%,transparent 100%),
+    radial-gradient(1px 1px at 78% 34%,rgba(212,180,122,.65) 50%,transparent 100%),
+    radial-gradient(1.3px 1.3px at 88% 78%,rgba(246,243,238,.6) 50%,transparent 100%),
+    radial-gradient(1px 1px at 42% 88%,rgba(246,243,238,.55) 50%,transparent 100%),
+    radial-gradient(1.2px 1.2px at 66% 58%,rgba(212,180,122,.5) 50%,transparent 100%);
+  opacity:.75;
+}
+button,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer;touch-action:manipulation}
+
+.shell{position:relative;z-index:1;max-width:1040px;margin:0 auto;padding:max(20px,env(safe-area-inset-top)) 18px max(60px,env(safe-area-inset-bottom))}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:28px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:13px}
+.mark{width:46px;height:46px;flex:0 0 46px;display:grid;place-items:center;border-radius:50%;border:1px solid var(--gold-dim);background:radial-gradient(circle,rgba(212,180,122,.14),rgba(13,19,38,.7));box-shadow:0 0 22px rgba(212,180,122,.14)}
+.brand strong{display:block;font:600 17px Georgia,"Times New Roman",serif;letter-spacing:.16em;color:var(--gold-soft)}
+.brand small{display:block;color:var(--pearl-muted);font-size:10px;letter-spacing:.16em;text-transform:uppercase}
+.brand .owner{color:var(--gold);font-size:11px;letter-spacing:.08em}
+.top-actions{display:flex;gap:8px;align-items:center}
+.lang{border:1px solid var(--line);background:rgba(20,28,54,.65);color:var(--pearl);border-radius:999px;padding:8px 14px;font-size:12px;backdrop-filter:blur(8px);transition:.2s}
+.lang:hover,.lang:active{border-color:var(--gold);color:var(--gold-soft)}
+
+.hero{text-align:center;margin:0 auto 26px;max-width:700px}
+.eyebrow{color:var(--gold);font-size:11px;letter-spacing:.26em;text-transform:uppercase}
+h1{font:normal clamp(28px,5vw,44px)/1.25 Georgia,"Songti SC",serif;margin:12px 0 10px;color:var(--pearl)}
+.hero p{color:var(--pearl-muted);margin:0 auto;max-width:560px;font-size:14px}
+
+.progress-wrap{max-width:820px;margin:0 auto 22px}
+.progress-label{display:flex;justify-content:space-between;color:var(--pearl-muted);font-size:11px;margin-bottom:8px;letter-spacing:.06em}
+.progress{height:3px;background:rgba(246,243,238,.12);border-radius:9px;overflow:hidden}
+.bar{height:100%;width:14.28%;background:linear-gradient(90deg,var(--gold),var(--pearl));transition:width .35s ease}
+
+.panel{max-width:880px;margin:0 auto;background:linear-gradient(180deg,rgba(24,33,64,.9),rgba(15,21,42,.95));border:1px solid var(--line);border-radius:var(--radius);padding:clamp(20px,4.5vw,40px);box-shadow:var(--shadow);backdrop-filter:blur(14px)}
+.step-kicker{color:var(--gold);font-size:11px;letter-spacing:.2em;text-transform:uppercase}
+h2{font:normal clamp(22px,3.8vw,30px)/1.28 Georgia,"Songti SC",serif;margin:8px 0;color:var(--pearl)}
+.sub{color:var(--pearl-muted);font-size:14px;margin:0 0 22px}
+
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.option{border:1px solid var(--line);border-radius:13px;padding:15px 16px;background:rgba(255,255,255,.03);text-align:left;transition:.22s;min-height:78px;color:var(--pearl)}
+.option:hover,.option.selected{border-color:var(--gold);background:rgba(212,180,122,.12);box-shadow:0 8px 24px rgba(0,0,0,.22)}
+.option strong{display:block;font-size:14px;font-weight:600;color:var(--pearl)}
+.option span{display:block;color:var(--pearl-muted);font-size:11px;margin-top:4px}
+
+.field{margin:18px 0}
+label{display:block;font-size:13px;font-weight:600;margin-bottom:8px;color:var(--gold-soft)}
+textarea,input[type=text]{width:100%;border:1px solid var(--line);border-radius:11px;padding:13px 14px;background:rgba(8,12,25,.65);color:var(--pearl);outline:none;font-size:16px}
+textarea{min-height:118px;resize:vertical}
+textarea::placeholder,input::placeholder{color:rgba(181,176,168,.58)}
+textarea:focus,input:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(212,180,122,.15)}
+.hint{font-size:11px;color:var(--pearl-muted);margin-top:6px}
+.chips{display:flex;flex-wrap:wrap;gap:9px}
+.chip{border:1px solid var(--line);border-radius:999px;padding:9px 14px;background:rgba(255,255,255,.04);color:var(--pearl);font-size:12px;transition:.2s}
+.chip.selected{background:rgba(212,180,122,.2);border-color:var(--gold);color:var(--gold-soft)}
+
+.range-row{display:flex;align-items:center;gap:15px}
+input[type=range]{width:100%;accent-color:var(--gold)}
+.score{font:normal 32px Georgia,serif;color:var(--gold-soft);min-width:60px;text-align:center}
+.scale{display:flex;justify-content:space-between;color:var(--pearl-muted);font-size:11px}
+.recommend{margin-top:18px;padding:16px 18px;background:rgba(212,180,122,.08);border-left:3px solid var(--gold);border-radius:10px}
+.recommend strong{display:block;font:normal 20px Georgia,serif;color:var(--gold-soft);margin-bottom:4px}
+.recommend p{margin:0;color:var(--pearl-muted);font-size:12px}
+
+.actions{display:flex;justify-content:space-between;gap:12px;margin-top:28px}
+.btn{border:0;border-radius:999px;padding:13px 24px;font-size:13px;font-weight:600;letter-spacing:.04em;transition:.2s}
+.primary{background:linear-gradient(135deg,#e2c58a,#b99252);color:#121728;min-width:148px;box-shadow:0 8px 22px rgba(212,180,122,.2)}
+.primary:hover{filter:brightness(1.06)}
+.secondary{background:transparent;border:1px solid var(--line);color:var(--pearl)}
+.secondary:hover{border-color:var(--gold);color:var(--gold-soft)}
+button:disabled{opacity:.38;cursor:not-allowed}
+.note{font-size:11px;color:var(--pearl-muted);text-align:center;margin-top:18px}
+.hidden{display:none!important}
+
+/* Step 6: Shuffle & 78-Card Carousel */
+.draw-stage{text-align:center;padding:8px 0 4px}
+.shuffle-arena{position:relative;height:230px;margin:10px auto 18px;max-width:340px;display:flex;align-items:center;justify-content:center;perspective:900px}
+.shuffle-card{
+  position:absolute;width:124px;height:206px;border-radius:12px;
+  border:2px solid var(--gold);
+  background:radial-gradient(circle at 50% 42%,#243366 0%,#121a36 62%,#0b1022 100%);
+  box-shadow:0 16px 36px rgba(0,0,0,.55);
+  display:grid;place-items:center;transition:transform .45s cubic-bezier(.22,.8,.28,1);
+  will-change:transform;
+}
+.shuffle-card::before{content:"";position:absolute;inset:7px;border:1px solid rgba(212,180,122,.5);border-radius:8px}
+.shuffle-card svg{width:54px;height:54px;opacity:.92}
+.shuffle-arena.shuffling .shuffle-card:nth-child(1){animation:shf1 .72s infinite ease-in-out}
+.shuffle-arena.shuffling .shuffle-card:nth-child(2){animation:shf2 .68s infinite ease-in-out}
+.shuffle-arena.shuffling .shuffle-card:nth-child(3){animation:shf3 .76s infinite ease-in-out}
+.shuffle-arena.shuffling .shuffle-card:nth-child(4){animation:shf4 .64s infinite ease-in-out}
+.shuffle-arena.shuffling .shuffle-card:nth-child(5){animation:shf5 .74s infinite ease-in-out}
+@keyframes shf1{0%,100%{transform:translate(0,0) rotate(-3deg)}35%{transform:translate(-78px,-14px) rotate(-20deg)}70%{transform:translate(42px,8px) rotate(12deg)}}
+@keyframes shf2{0%,100%{transform:translate(2px,2px) rotate(2deg)}30%{transform:translate(82px,-16px) rotate(22deg)}65%{transform:translate(-48px,10px) rotate(-14deg)}}
+@keyframes shf3{0%,100%{transform:translate(-2px,-2px) rotate(0)}40%{transform:translate(-56px,18px) rotate(-15deg)}75%{transform:translate(64px,-10px) rotate(16deg)}}
+@keyframes shf4{0%,100%{transform:translate(0,0) rotate(-6deg)}45%{transform:translate(72px,14px) rotate(19deg)}80%{transform:translate(-34px,-18px) rotate(-11deg)}}
+@keyframes shf5{0%,100%{transform:translate(0,0) rotate(5deg)}50%{transform:translate(0,-24px) rotate(-8deg) scale(1.04)}}
+
+.draw-help{color:var(--pearl-muted);font-size:12.5px;margin:10px 0 14px}
+.loading{font-size:13px;color:var(--gold-soft);margin-top:10px;letter-spacing:.08em}
+
+.carousel-shell{margin-top:12px;user-select:none;-webkit-user-select:none}
+.carousel-meta{display:flex;justify-content:space-between;align-items:center;font-size:12px;color:var(--pearl-muted);max-width:520px;margin:0 auto 10px;padding:0 6px}
+.carousel-meta strong{color:var(--gold-soft)}
+.carousel-wrap{position:relative;height:330px;max-width:760px;margin:0 auto;display:flex;align-items:center;justify-content:center;overflow:hidden;perspective:1200px;touch-action:pan-y}
+.carousel-track{position:relative;width:100%;height:100%;transform-style:preserve-3d}
+
+.c-card{
+  position:absolute;left:50%;top:50%;width:168px;height:282px;margin-left:-84px;margin-top:-141px;
+  cursor:pointer;transform-style:preserve-3d;transition:transform .38s cubic-bezier(.22,.8,.28,1),opacity .32s ease,filter .32s ease;
+  will-change:transform,opacity;
+}
+.c-card-inner{
+  position:relative;width:100%;height:100%;transform-style:preserve-3d;
+  transition:transform .78s cubic-bezier(.22,.8,.28,1);
+}
+.c-card.flipped .c-card-inner{transform:rotateY(180deg)}
+.c-face{
+  position:absolute;inset:0;border-radius:13px;backface-visibility:hidden;-webkit-backface-visibility:hidden;
+  overflow:hidden;border:1.5px solid var(--gold);box-shadow:0 16px 34px rgba(0,0,0,.5);
+}
+.c-back{
+  background:radial-gradient(circle at 50% 42%,#243366 0%,#121a36 62%,#0b1022 100%);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;
+}
+.c-back::before{content:"";position:absolute;inset:7px;border:1px solid rgba(212,180,122,.45);border-radius:9px;pointer-events:none}
+.c-back .idx-tag{font-size:10px;letter-spacing:.18em;color:rgba(232,211,167,.65)}
+.c-front{
+  transform:rotateY(180deg);background:#101628;display:flex;flex-direction:column;align-items:center;justify-content:space-between;
+}
+.c-front img{width:100%;height:calc(100% - 46px);object-fit:cover;display:block;transition:transform .45s ease}
+.c-front.reversed img{transform:rotate(180deg)}
+.c-front .c-caption{
+  width:100%;height:46px;padding:4px 6px;background:rgba(13,19,38,.94);border-top:1px solid rgba(212,180,122,.35);
+  display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;
+}
+.c-front .c-caption strong{font-size:12px;color:var(--gold-soft);line-height:1.15}
+.c-front .c-caption span{font-size:10px;color:var(--pearl-muted)}
+.c-card.picked .c-face{box-shadow:0 0 0 2px var(--gold),0 0 26px rgba(212,180,122,.45)}
+.c-badge{
+  position:absolute;top:8px;right:8px;z-index:4;padding:3px 8px;border-radius:999px;
+  background:rgba(13,19,38,.88);border:1px solid var(--gold);color:var(--gold-soft);font-size:10px;font-weight:600;
+}
+
+.carousel-controls{display:flex;align-items:center;justify-content:center;gap:14px;margin-top:8px;flex-wrap:wrap}
+.nav-arrow{width:46px;height:46px;border-radius:50%;border:1px solid var(--line);background:rgba(20,28,54,.82);color:var(--gold-soft);font-size:20px;display:grid;place-items:center}
+.nav-arrow:active{transform:scale(.94);border-color:var(--gold)}
+.slider-wrap{width:min(260px,60vw)}
+.slider-wrap input{width:100%}
+.pick-cta{margin-top:14px}
+
+.selected-strip{display:flex;justify-content:center;gap:10px;margin:16px auto 0;max-width:560px;flex-wrap:wrap}
+.slot-pill{flex:1 1 150px;padding:9px 12px;border-radius:10px;border:1px dashed var(--line);background:rgba(255,255,255,.025);font-size:11px;color:var(--pearl-muted)}
+.slot-pill.filled{border-style:solid;border-color:var(--gold);background:rgba(212,180,122,.1);color:var(--pearl)}
+.slot-pill strong{display:block;color:var(--gold-soft);font-size:12px}
+
+.reveal-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:22px auto 0;max-width:680px}
+.reveal-card{background:rgba(16,22,42,.88);border:1px solid var(--gold);border-radius:14px;padding:10px;text-align:center;box-shadow:0 14px 32px rgba(0,0,0,.38);animation:fadeUp .5s ease both}
+.reveal-card img{width:100%;aspect-ratio:2/3.3;object-fit:cover;border-radius:9px;display:block;margin-bottom:9px;background:#0d1326}
+.reveal-card.reversed img{transform:rotate(180deg)}
+.reveal-card .position{font-size:11px;letter-spacing:.1em;color:var(--gold)}
+.reveal-card .card-name{font:600 15px Georgia,"Songti SC",serif;color:var(--pearl);margin:3px 0 2px}
+.reveal-card .orientation{font-size:11px;color:var(--pearl-muted)}
+@keyframes fadeUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
+
+/* Step 7 */
+.consult-image-wrap{margin:18px auto 0;max-width:560px}
+.consult-image{display:block;width:100%;height:auto;border-radius:14px;box-shadow:0 18px 46px rgba(0,0,0,.45)}
+.error-box{margin:14px auto 0;max-width:560px;padding:12px 14px;border-radius:10px;border:1px solid #e08d8d;background:rgba(180,60,60,.18);color:#ffd6d6;font-size:12.5px}
+.download-row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:18px 0}
+.wechat{margin:20px auto 0;text-align:center;padding:20px;border:1px dashed var(--gold-dim);border-radius:14px;max-width:560px;background:rgba(255,255,255,.02)}
+.qr-placeholder{width:118px;height:118px;margin:12px auto;background:rgba(246,243,238,.96);color:#3a3530;border-radius:10px;display:grid;place-items:center;font-size:11px;padding:12px}
+.wechat p{font-size:12px;color:var(--pearl-muted);margin:5px}
+
+/* Archive */
+.archive-item strong{color:var(--gold-soft)}
+.archive-detail-body p{margin:8px 0;color:var(--pearl)}
+.archive-detail-body b{color:var(--gold-soft)}
+
+@media(max-width:600px){
+  .grid{grid-template-columns:1fr}
+  .panel{padding:20px 15px}
+  .carousel-wrap{height:300px}
+  .c-card{width:148px;height:248px;margin-left:-74px;margin-top:-124px}
+  .reveal-grid{gap:9px}
+  .reveal-card{padding:7px}
+  .reveal-card .card-name{font-size:13px}
+  .actions .btn{padding:12px 18px;min-width:118px}
+}
+@media print{
+  body{background:#fff;color:#000}
+  body::before,.top,.hero,.progress-wrap,.actions,.wechat,.note,.download-row{display:none!important}
+  .shell{padding:0}
+  .panel{box-shadow:none;border:0;padding:0;background:#fff}
+}
+</style>
+</head>
+<body>
+<div class="shell">
+  <header class="top">
+    <div class="brand">
+      <div class="mark" aria-hidden="true">
+        <!-- LYRA Eight-pointed Star + Lyra Constellation SVG -->
+        <svg viewBox="0 0 64 64" width="34" height="34" fill="none">
+          <circle cx="32" cy="32" r="27" stroke="#d4b47a" stroke-width="0.9" stroke-dasharray="3 4" opacity="0.55"/>
+          <ellipse cx="32" cy="32" rx="26" ry="11" transform="rotate(-28 32 32)" stroke="#e8d3a7" stroke-width="0.8" opacity="0.45"/>
+          <path d="M32 6 L35.8 25.2 L54 14 L38.8 28.2 L58 32 L38.8 35.8 L54 50 L35.8 38.8 L32 58 L28.2 38.8 L10 50 L25.2 35.8 L6 32 L25.2 28.2 L10 14 L28.2 25.2 Z" fill="#e8d3a7" opacity="0.92"/>
+          <circle cx="32" cy="32" r="3" fill="#0d1326" stroke="#d4b47a" stroke-width="1.2"/>
+          <!-- Lyra constellation subtle nodes -->
+          <polyline points="17,18 22,22 20,29 14,27 17,18" stroke="#f6f3ee" stroke-width="0.7" opacity="0.65"/>
+          <circle cx="17" cy="18" r="1.4" fill="#f6f3ee"/>
+          <circle cx="22" cy="22" r="1.1" fill="#f6f3ee"/>
+          <circle cx="20" cy="29" r="1.1" fill="#f6f3ee"/>
+          <circle cx="14" cy="27" r="1.1" fill="#f6f3ee"/>
+        </svg>
+      </div>
+      <div>
+        <strong>LYRA</strong>
+        <small>Tarot Consultation Studio · <span class="owner">Cecilia</span></small>
+      </div>
+    </div>
+    <div class="top-actions">
+      <button class="lang" id="archiveOpen" type="button">咨询档案 · 管理端</button>
+      <button class="lang" id="langBtn" type="button">中文 · EN</button>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="eyebrow">Find your light among the stars.</div>
+    <h1>让我们先理清，你真正想问什么。</h1>
+    <p>花几分钟描述你的处境，在 78 张完整的韦特塔罗中完成一次在线抽牌。你的问题、牌阵与抽牌结果将整理成专属咨询卡。</p>
+  </section>
+
+  <div class="progress-wrap">
+    <div class="progress-label">
+      <span id="progressText">第 1 步 / 共 7 步</span>
+      <span id="progressPct">14%</span>
+    </div>
+    <div class="progress"><div class="bar" id="bar"></div></div>
+  </div>
+
+  <!-- Archive View (Admin) -->
+  <section id="archiveView" class="hidden" style="max-width:980px;margin:0 auto 28px">
+    <div class="panel">
+      <div style="display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap">
+        <div>
+          <div class="step-kicker">PRIVATE WORKSPACE · ADMIN ONLY</div>
+          <h2 style="margin-bottom:4px">咨询档案馆</h2>
+          <p class="sub" style="margin:0">仅供咨询师 Cecilia 管理。客户生成咨询卡后，档案会自动保存在当前浏览器。</p>
+        </div>
+        <button class="btn secondary" id="backToStudio" type="button">返回咨询页面</button>
+      </div>
+      <div class="grid" style="margin-top:20px">
+        <div class="recommend"><strong id="archiveTotal">0</strong><p>累计档案</p></div>
+        <div class="recommend"><strong id="archiveToday">0</strong><p>今日新增</p></div>
+      </div>
+      <div class="field">
+        <label for="archiveSearch">搜索档案</label>
+        <input id="archiveSearch" type="text" placeholder="按编号、昵称、领域、问题关键词搜索">
+      </div>
+      <div style="display:flex;gap:9px;flex-wrap:wrap;margin:12px 0 18px">
+        <button class="btn secondary" id="exportJson" type="button">备份全部档案（JSON）</button>
+        <button class="btn secondary" id="exportCsv" type="button">导出表格（CSV）</button>
+        <label class="btn secondary" for="importJson" style="display:inline-flex;align-items:center;margin:0;cursor:pointer">导入备份</label>
+        <input id="importJson" type="file" accept=".json,application/json" class="hidden">
+      </div>
+      <div id="archiveList" style="display:grid;gap:10px"></div>
+      <div class="note" style="text-align:left;margin-top:18px">隐私提示：档案保存在当前设备浏览器的 localStorage 中，不会自动上传服务器，也不会跨设备同步。请定期导出 JSON 备份；清除浏览器数据可能导致档案丢失。</div>
+    </div>
+
+    <div class="panel hidden" id="archiveDetail" style="margin-top:16px">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:10px">
+        <div>
+          <div class="step-kicker">CONSULTATION RECORD</div>
+          <h2 id="detailTitle">档案详情</h2>
+        </div>
+        <button class="btn secondary" id="closeDetail" type="button">关闭</button>
+      </div>
+      <div id="detailBody" class="archive-detail-body" style="font-size:13.5px;line-height:1.85"></div>
+      <div style="display:flex;gap:9px;flex-wrap:wrap;margin-top:18px">
+        <button class="btn secondary" id="deleteRecord" type="button">删除这条档案</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Main Studio Panel -->
+  <main class="panel" id="studioPanel">
+    <!-- Step 1 -->
+    <section class="step" id="step1">
+      <div class="step-kicker">Step 01 · Topic</div>
+      <h2>你想咨询哪方面的事情？</h2>
+      <p class="sub">选择最接近你目前困惑的领域。如果不确定，也完全没关系。</p>
+      <div class="grid" id="categories">
+        <button class="option" data-value="感情与亲密关系"><strong>♡ 感情与亲密关系</strong><span>恋爱、暧昧、分手、复合、婚姻</span></button>
+        <button class="option" data-value="职业与职场"><strong>✧ 职业与职场</strong><span>求职、工作、人际、职业选择</span></button>
+        <button class="option" data-value="学业与留学"><strong>⌁ 学业与留学</strong><span>考试、升学、申请、学业规划</span></button>
+        <button class="option" data-value="家庭与人际"><strong>❋ 家庭与人际</strong><span>亲友、家庭关系、社交互动</span></button>
+        <button class="option" data-value="个人成长与自我探索"><strong>☼ 个人成长与自我探索</strong><span>自我认知、情绪困惑、人生方向</span></button>
+        <button class="option" data-value="选择与人生转折"><strong>✦ 选择与人生转折</strong><span>两难抉择、变化、下一步方向</span></button>
+        <button class="option" data-value="金钱与事业"><strong>◇ 金钱与事业</strong><span>商业合作、事业规划、财务选择</span></button>
+        <button class="option" data-value="其他 / 尚不确定"><strong>✴ 其他 / 尚不确定</strong><span>我还不确定问题属于哪一类</span></button>
+      </div>
+    </section>
+
+    <!-- Step 2 -->
+    <section class="step hidden" id="step2">
+      <div class="step-kicker">Step 02 · Your question</div>
+      <div class="field">
+        <label for="nickname">怎么称呼你？</label>
+        <input id="nickname" type="text" maxlength="30" placeholder="填写昵称即可">
+        <div class="hint">只用于识别和称呼本次咨询，不需要填写真实姓名。</div>
+      </div>
+      <h2>你最想弄清楚的是什么？</h2>
+      <p class="sub">试着把心里最在意的那个问题写下来。不需要组织得很完美。</p>
+      <div class="field">
+        <label for="question">我想问……</label>
+        <textarea id="question" placeholder="例如：我和他目前的关系还有进一步发展的可能吗？"></textarea>
+      </div>
+      <div class="field">
+        <label>也可以从这些方向开始</label>
+        <div class="chips" id="suggestions"></div>
+      </div>
+    </section>
+
+    <!-- Step 3 -->
+    <section class="step hidden" id="step3">
+      <div class="step-kicker">Step 03 · Background</div>
+      <h2>可以多告诉我一点背景吗？</h2>
+      <p class="sub">简单介绍与这个问题有关的情况。你愿意分享多少，就填写多少。</p>
+      <div class="field">
+        <label for="background">发生了什么？目前是什么情况？</label>
+        <textarea id="background" placeholder="例如：我们认识多久、目前是什么关系、最近发生了什么重要的事……"></textarea>
+      </div>
+      <div class="field">
+        <label for="extra">还有什么你觉得重要的信息？（选填）</label>
+        <textarea id="extra" style="min-height:90px" placeholder="任何你认为有助于理解情况的细节……"></textarea>
+      </div>
+    </section>
+
+    <!-- Step 4 -->
+    <section class="step hidden" id="step4">
+      <div class="step-kicker">Step 04 · What you've tried</div>
+      <h2>你已经为这件事做过哪些尝试？</h2>
+      <p class="sub">这能帮助我了解你目前走到了哪一步。可以多选。</p>
+      <div class="chips" id="attempts">
+        <button class="chip" data-value="还没有采取行动" type="button">还没有采取行动</button>
+        <button class="chip" data-value="主动沟通过" type="button">主动沟通过</button>
+        <button class="chip" data-value="等待和观察" type="button">等待和观察</button>
+        <button class="chip" data-value="尝试改变自己的做法" type="button">尝试改变自己的做法</button>
+        <button class="chip" data-value="向朋友或他人寻求建议" type="button">向朋友或他人寻求建议</button>
+        <button class="chip" data-value="尝试过其他方法，但没有得到想要的结果" type="button">尝试过其他方法，但没有得到想要的结果</button>
+      </div>
+      <div class="field">
+        <label for="attemptMore">还有其他尝试或进展吗？（选填）</label>
+        <textarea id="attemptMore" style="min-height:90px" placeholder="可以简单补充……"></textarea>
+      </div>
+    </section>
+
+    <!-- Step 5 -->
+    <section class="step hidden" id="step5">
+      <div class="step-kicker">Step 05 · Emotional impact</div>
+      <h2>这件事目前给你带来多大困扰？</h2>
+      <p class="sub">凭直觉选择一个分数。这只是帮助我们了解你希望获得多深入的咨询。</p>
+      <div class="range-row">
+        <input id="intensity" type="range" min="1" max="10" value="5">
+        <div class="score"><span id="score">5</span><small style="font:11px sans-serif;color:var(--pearl-muted)"> / 10</small></div>
+      </div>
+      <div class="scale"><span>影响较轻</span><span>非常困扰</span></div>
+      <div class="recommend" id="recommend">
+        <strong>深度牌阵咨询</strong>
+        <p>你可能希望更完整地梳理情况。可以考虑一次专题咨询，围绕核心问题展开。</p>
+      </div>
+    </section>
+
+    <!-- Step 6: 78-Card Shuffle + Carousel -->
+    <section class="step hidden" id="step6">
+      <div class="step-kicker">Step 06 · Online tarot draw · 78-Card Deck</div>
+      <h2>现在，专注于你的问题，抽取三张牌。</h2>
+      <p class="sub">完整 78 张韦特塔罗（22 张大阿卡纳 + 56 张小阿卡纳）。先洗牌，再左右滑动轮盘挑选三张。选中的牌会在原位翻转并保留标记。</p>
+
+      <div class="draw-stage" id="ritualStage">
+        <!-- Shuffle Stage -->
+        <div id="shuffleBox">
+          <div class="shuffle-arena" id="shuffleArena">
+            <div class="shuffle-card"></div>
+            <div class="shuffle-card"></div>
+            <div class="shuffle-card"></div>
+            <div class="shuffle-card"></div>
+            <div class="shuffle-card"></div>
+          </div>
+          <button class="btn primary" id="drawBtn" type="button">开始洗牌（78张）</button>
+          <div class="loading hidden" id="drawLoading">正在交错洗牌 · 请默念你的问题……</div>
+        </div>
+
+        <!-- Carousel Stage -->
+        <div id="carouselShell" class="carousel-shell hidden">
+          <div class="carousel-meta">
+            <span>当前牌位：<strong id="currentIdxText">1 / 78</strong></span>
+            <span>已选：<strong id="drawCountText">0 / 3 张</strong></span>
+          </div>
+          <div class="carousel-wrap" id="carouselWrap">
+            <div class="carousel-track" id="carouselTrack"></div>
+          </div>
+          <div class="carousel-controls">
+            <button class="nav-arrow" id="prevCardBtn" type="button" aria-label="上一张">‹</button>
+            <div class="slider-wrap"><input id="deckSlider" type="range" min="0" max="77" value="38"></div>
+            <button class="nav-arrow" id="nextCardBtn" type="button" aria-label="下一张">›</button>
+          </div>
+          <div class="pick-cta">
+            <button class="btn primary" id="pickCenterBtn" type="button">选中当前这张牌</button>
+          </div>
+        </div>
+
+        <div class="selected-strip" id="selectedStrip">
+          <div class="slot-pill" id="slot0">01 现状 / 核心<span>等待选择</span></div>
+          <div class="slot-pill" id="slot1">02 阻碍 / 影响<span>等待选择</span></div>
+          <div class="slot-pill" id="slot2">03 建议 / 走向<span>等待选择</span></div>
+        </div>
+
+        <!-- Final 3-Card Reveal -->
+        <div class="reveal-grid hidden" id="revealGrid"></div>
+        <div class="draw-help" id="drawHelp">点击「开始洗牌」后，78 张牌将交错旋转重排。</div>
+      </div>
+    </section>
+
+    <!-- Step 7: Consultation Card -->
+    <section class="step hidden" id="step7">
+      <div class="step-kicker">Step 07 · Your consultation card</div>
+      <h2>你的专属咨询卡已经准备好了。</h2>
+      <p class="sub">保存这张图片后，添加微信并发送给 Cecilia。卡片仅包含文字与主题星轨装饰，确保在手机上稳定快速生成。</p>
+      <div class="consult-image-wrap">
+        <img id="consultImage" class="consult-image" alt="LYRA 专属塔罗咨询卡">
+      </div>
+      <div id="cardError" class="error-box hidden"></div>
+      <div class="download-row">
+        <button class="btn primary" id="downloadBtn" type="button">保存咨询卡 PNG</button>
+        <button class="btn secondary" id="shareBtn" type="button">分享图片</button>
+        <button class="btn secondary" id="regenCardBtn" type="button">重新生成</button>
+      </div>
+      <div class="wechat">
+        <strong style="font:normal 18px Georgia,serif;color:var(--gold-soft)">下一步：添加微信，发送咨询卡</strong>
+        <p>把保存的咨询卡图片发给我，我会根据你的问题、背景和抽牌结果确认后续服务。</p>
+        <div class="qr-placeholder" id="qrPlaceholder">请替换为你的<br>微信二维码图片</div>
+        <p><strong>微信号：</strong><span id="wechatId">Cecilia（请替换为微信号）</span></p>
+      </div>
+      <p class="note">本服务主要用于自我探索与娱乐参考，不替代医疗、法律或财务专业意见。请勿填写身份证号、银行卡信息等敏感资料。</p>
+    </section>
+
+    <div class="actions">
+      <button class="btn secondary" id="backBtn" type="button" disabled>上一步</button>
+      <button class="btn primary" id="nextBtn" type="button">继续</button>
+    </div>
+  </main>
+
+  <p class="note">LYRA Tarot Consultation Studio · Cecilia · Find your light among the stars.</p>
+</div>
+
+<script>
+const ARCHIVE_KEY = "lyra_tarot_archive_v5";
+const spreadPositions = ["现状 / 核心", "阻碍 / 影响", "建议 / 走向"];
+const data = { category: "", attempts: [], step: 1, drawn: [], recordId: null, cardDataUrl: "", cardBlob: null };
+const $ = id => document.getElementById(id);
+
+/* Build full 78-card Rider-Waite-Smith Deck */
+const majors = ["The Fool","The Magician","The High Priestess","The Empress","The Emperor","The Hierophant","The Lovers","The Chariot","Strength","The Hermit","Wheel of Fortune","Justice","The Hanged Man","Death","Temperance","The Devil","The Tower","The Star","The Moon","The Sun","Judgement","The World"];
+const majorsCn = ["愚者","魔术师","女祭司","皇后","皇帝","教皇","恋人","战车","力量","隐士","命运之轮","正义","倒吊人","死神","节制","恶魔","高塔","星星","月亮","太阳","审判","世界"];
+const ranks = ["Ace","Two","Three","Four","Five","Six","Seven","Eight","Nine","Ten","Page","Knight","Queen","King"];
+const rankZh = ["王牌","二","三","四","五","六","七","八","九","十","侍从","骑士","王后","国王"];
+const suits = ["Wands","Cups","Swords","Pentacles"];
+const suitsCn = ["权杖","圣杯","宝剑","星币"];
+
+const deck = majors.map((n, i) => ({
+  id: "M" + i,
+  name: n,
+  cn: majorsCn[i],
+  file: n + " (Rider-Waite Smith tarot deck).png"
+}));
+for (let s = 0; s < 4; s++) {
+  for (let r = 0; r < 14; r++) {
+    const n = ranks[r] + " of " + suits[s];
+    deck.push({
+      id: "S" + s + "_" + r,
+      name: n,
+      cn: suitsCn[s] + rankZh[r],
+      file: n + " (Rider-Waite Smith tarot deck).png"
+    });
+  }
+}
+
+function cardImageURL(card) {
+  return "https://commons.wikimedia.org/wiki/Special:FilePath/" + encodeURIComponent(card.file) + "?width=420";
+}
+
+function svgStarIcon(size = 42) {
+  return `<svg viewBox="0 0 64 64" width="${size}" height="${size}" fill="none" aria-hidden="true">
+    <circle cx="32" cy="32" r="24" stroke="#d4b47a" stroke-width="0.9" stroke-dasharray="2.5 3.5" opacity="0.65"/>
+    <path d="M32 8 L35.2 25.8 L51 16 L38.2 28.8 L56 32 L38.2 35.2 L51 48 L35.2 38.2 L32 56 L28.8 38.2 L13 48 L25.8 35.2 L8 32 L25.8 28.8 L13 16 L28.8 25.8 Z" fill="#e8d3a7" opacity="0.88"/>
+    <circle cx="32" cy="32" r="2.6" fill="#0d1326" stroke="#d4b47a" stroke-width="1.1"/>
+  </svg>`;
+}
+document.querySelectorAll(".shuffle-card").forEach(el => el.innerHTML = svgStarIcon(46));
+
+/* Suggestions & Service */
+const suggestions = {
+  "感情与亲密关系": ["他现在对我是什么想法？","这段关系接下来会如何发展？","对方是否愿意主动推进关系？","我应该如何处理这段关系？"],
+  "职业与职场": ["我应该选择哪一个工作机会？","目前的职业方向适合我吗？","我在现在的团队中有怎样的发展空间？"],
+  "学业与留学": ["这次申请 / 考试的发展趋势如何？","我应该如何选择下一阶段的方向？"],
+  "家庭与人际": ["对方如何看待我们之间的关系？","这段关系中的主要矛盾是什么？"],
+  "个人成长与自我探索": ["我现在最需要看清的是什么？","我应该把注意力放在哪里？"],
+  "选择与人生转折": ["两个选择分别可能带来什么发展？","我做决定时最需要考虑什么？"],
+  "金钱与事业": ["这项合作值得继续推进吗？","我应该如何看待目前的事业机会？"],
+  "其他 / 尚不确定": ["我现在真正需要解决的是什么？"]
+};
+
+function service(s) {
+  if (s <= 3) return ["三张牌简易解读", "适合先用三张牌获得一个观察角度。"];
+  if (s <= 6) return ["深度牌阵咨询", "可以围绕核心问题展开专题咨询。"];
+  if (s <= 8) return ["专题塔罗咨询", "适合进一步探索问题的不同层面。"];
+  return ["一小时一对一电话咨询", "可以预留更多时间完整梳理情况。"];
+}
+
+function setStep(n) {
+  data.step = n;
+  document.querySelectorAll(".step").forEach((e, i) => e.classList.toggle("hidden", i !== n - 1));
+  $("progressText").textContent = `第 ${n} 步 / 共 7 步`;
+  $("progressPct").textContent = Math.round(n / 7 * 100) + "%";
+  $("bar").style.width = (n / 7 * 100) + "%";
+  $("backBtn").disabled = n === 1;
+  $("nextBtn").classList.toggle("hidden", n === 7 || (n === 6 && data.drawn.length < 3));
+  if (n === 6 && data.drawn.length === 3) {
+    $("nextBtn").textContent = "生成我的咨询卡";
+  } else {
+    $("nextBtn").textContent = "继续";
+  }
+  if (n === 7) makeConsultImage();
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+function selectCategory(b) {
+  document.querySelectorAll("#categories .option").forEach(x => x.classList.remove("selected"));
+  b.classList.add("selected");
+  data.category = b.dataset.value;
+  $("suggestions").innerHTML = (suggestions[data.category] || []).map(s => `<button class="chip" type="button">${s}</button>`).join("");
+  $("suggestions").querySelectorAll("button").forEach(x => x.onclick = () => $("question").value = x.textContent);
+}
+document.querySelectorAll("#categories .option").forEach(b => b.onclick = () => selectCategory(b));
+document.querySelectorAll("#attempts .chip").forEach(b => b.onclick = () => {
+  b.classList.toggle("selected");
+  const v = b.dataset.value;
+  data.attempts.includes(v) ? data.attempts = data.attempts.filter(x => x !== v) : data.attempts.push(v);
+});
+$("intensity").oninput = e => {
+  const s = +e.target.value;
+  $("score").textContent = s;
+  const r = service(s);
+  $("recommend").innerHTML = `<strong>${r[0]}</strong><p>${r[1]}</p>`;
+};
+
+/* ---------- Step 6: Shuffle + 78-Card Carousel ---------- */
+let ritualPool = [];
+let chosenCards = [];
+let centerIndex = 38;
+let carouselReady = false;
+let isShuffling = false;
+let cardNodes = [];
+
+function shuffleDeck(arr) {
+  const a = [...arr];
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+$("drawBtn").onclick = () => {
+  if (isShuffling || carouselReady) return;
+  isShuffling = true;
+  $("drawBtn").disabled = true;
+  $("drawLoading").classList.remove("hidden");
+  $("shuffleArena").classList.add("shuffling");
+  $("drawHelp").textContent = "78 张牌正在交错移动、旋转并重新排列……";
+
+  setTimeout(() => {
+    ritualPool = shuffleDeck(deck);
+    chosenCards = [];
+    centerIndex = 38;
+    carouselReady = true;
+    isShuffling = false;
+
+    $("shuffleArena").classList.remove("shuffling");
+    $("shuffleBox").classList.add("hidden");
+    $("carouselShell").classList.remove("hidden");
+    $("drawHelp").textContent = "左右滑动轮盘或点击箭头浏览 78 张牌，点击中央牌面或下方按钮翻牌。";
+
+    buildCarousel();
+    updateCarouselLayout();
+  }, 2400);
+};
+
+function buildCarousel() {
+  const track = $("carouselTrack");
+  track.innerHTML = "";
+  cardNodes = ritualPool.map((card, i) => {
+    const el = document.createElement("div");
+    el.className = "c-card";
+    el.dataset.slot = i;
+    el.innerHTML = `
+      <div class="c-card-inner">
+        <div class="c-face c-back">
+          ${svgStarIcon(44)}
+          <span class="idx-tag">LYRA · ${String(i + 1).padStart(2, "0")}</span>
+        </div>
+        <div class="c-face c-front">
+          <img alt="${card.cn}" loading="lazy">
+          <div class="c-caption">
+            <strong>${card.cn}</strong>
+            <span class="ori-label"></span>
+          </div>
+        </div>
+      </div>`;
+    el.onclick = () => {
+      if (i !== centerIndex) {
+        centerIndex = i;
+        $("deckSlider").value = i;
+        updateCarouselLayout();
+      } else {
+        chooseSlot(i);
+      }
+    };
+    track.appendChild(el);
+    return el;
+  });
+}
+
+function updateCarouselLayout() {
+  const total = cardNodes.length;
+  if (!total) return;
+  $("currentIdxText").textContent = `${centerIndex + 1} / ${total}`;
+  $("deckSlider").value = centerIndex;
+
+  cardNodes.forEach((el, i) => {
+    const diff = i - centerIndex;
+    const abs = Math.abs(diff);
+    if (abs > 5) {
+      el.style.opacity = "0";
+      el.style.pointerEvents = "none";
+      el.style.transform = `translate3d(${diff > 0 ? 480 : -480}px, 16px, -220px) scale(0.55) rotateY(${diff > 0 ? -36 : 36}deg)`;
+      return;
+    }
+    el.style.pointerEvents = "auto";
+    const x = diff * 96 + (diff !== 0 ? Math.sign(diff) * 20 : 0);
+    const y = abs * 9;
+    const z = -abs * 68;
+    const rotY = -Math.max(-32, Math.min(32, diff * 11));
+    const scale = Math.max(0.68, 1 - abs * 0.11);
+    const opacity = abs === 0 ? 1 : Math.max(0.28, 0.88 - abs * 0.15);
+
+    el.style.zIndex = String(100 - abs);
+    el.style.opacity = String(opacity);
+    el.style.filter = abs === 0 ? "none" : `brightness(${Math.max(0.65, 1 - abs * 0.1)})`;
+    el.style.transform = `translate3d(${x}px, ${y}px, ${z}px) rotateY(${rotY}deg) scale(${scale})`;
+  });
+
+  const isAlreadyPicked = chosenCards.some(c => c.slot === centerIndex);
+  const pickBtn = $("pickCenterBtn");
+  if (chosenCards.length >= 3) {
+    pickBtn.disabled = true;
+    pickBtn.textContent = "三张牌已全部选完";
+  } else if (isAlreadyPicked) {
+    pickBtn.disabled = true;
+    pickBtn.textContent = "这张牌已选中（保留原位）";
+  } else {
+    pickBtn.disabled = false;
+    pickBtn.textContent = `选中第 ${chosenCards.length + 1} 张牌`;
+  }
+}
+
+function chooseSlot(slot) {
+  if (chosenCards.length >= 3) return;
+  if (chosenCards.some(c => c.slot === slot)) return;
+
+  const card = ritualPool[slot];
+  const reversed = Math.random() < 0.5;
+  const order = chosenCards.length;
+  chosenCards.push({ ...card, slot, reversed, order });
+
+  // Flip in-place and keep card in its exact slot
+  const el = cardNodes[slot];
+  const front = el.querySelector(".c-front");
+  const img = front.querySelector("img");
+  img.src = cardImageURL(card);
+  img.onerror = () => {
+    img.style.objectFit = "contain";
+    img.style.padding = "12px";
+  };
+  front.classList.toggle("reversed", reversed);
+  front.querySelector(".ori-label").textContent = reversed ? "逆位 · REVERSED" : "正位 · UPRIGHT";
+  el.classList.add("picked", "flipped");
+
+  const badge = document.createElement("div");
+  badge.className = "c-badge";
+  badge.textContent = `已选 ${order + 1}`;
+  el.appendChild(badge);
+
+  // Update slot pill
+  const pill = $(`slot${order}`);
+  pill.classList.add("filled");
+  pill.innerHTML = `0${order + 1} ${spreadPositions[order]}<strong>${card.cn} · ${reversed ? "逆位" : "正位"}</strong>`;
+
+  $("drawCountText").textContent = `${chosenCards.length} / 3 张`;
+  updateCarouselLayout();
+
+  if (chosenCards.length === 3) {
+    data.drawn = chosenCards.map(({ slot, order, ...rest }) => rest);
+    setTimeout(showFinalReveal, 950);
+  }
+}
+
+function showFinalReveal() {
+  const grid = $("revealGrid");
+  grid.innerHTML = "";
+  chosenCards.forEach((c, i) => {
+    const div = document.createElement("div");
+    div.className = "reveal-card" + (c.reversed ? " reversed" : "");
+    div.innerHTML = `
+      <img src="${cardImageURL(c)}" alt="${c.cn}">
+      <div class="position">0${i + 1} · ${spreadPositions[i]}</div>
+      <div class="card-name">${c.cn}</div>
+      <div class="orientation">${c.reversed ? "逆位 · REVERSED" : "正位 · UPRIGHT"}</div>
+    `;
+    grid.appendChild(div);
+  });
+  grid.classList.remove("hidden");
+  $("drawHelp").textContent = "三张牌已全部选完！你可以继续滑动轮盘回顾，或点击下方「生成我的咨询卡」。";
+  $("nextBtn").classList.remove("hidden");
+  $("nextBtn").textContent = "生成我的咨询卡";
+}
+
+$("prevCardBtn").onclick = () => {
+  if (centerIndex > 0) { centerIndex--; updateCarouselLayout(); }
+};
+$("nextCardBtn").onclick = () => {
+  if (centerIndex < ritualPool.length - 1) { centerIndex++; updateCarouselLayout(); }
+};
+$("deckSlider").oninput = e => {
+  centerIndex = +e.target.value;
+  updateCarouselLayout();
+};
+$("pickCenterBtn").onclick = () => chooseSlot(centerIndex);
+
+/* Touch swipe for iPhone Safari */
+let touchStartX = 0, touchStartY = 0;
+$("carouselWrap").addEventListener("touchstart", e => {
+  touchStartX = e.touches[0].clientX;
+  touchStartY = e.touches[0].clientY;
+}, { passive: true });
+$("carouselWrap").addEventListener("touchend", e => {
+  const dx = e.changedTouches[0].clientX - touchStartX;
+  const dy = e.changedTouches[0].clientY - touchStartY;
+  if (Math.abs(dx) > 28 && Math.abs(dx) > Math.abs(dy)) {
+    const step = Math.max(1, Math.min(4, Math.round(Math.abs(dx) / 68)));
+    if (dx < 0) centerIndex = Math.min(ritualPool.length - 1, centerIndex + step);
+    else centerIndex = Math.max(0, centerIndex - step);
+    updateCarouselLayout();
+  }
+}, { passive: true });
+
+/* Step Navigation */
+$("nextBtn").onclick = () => {
+  if (data.step === 1 && !data.category) { alert("请先选择一个咨询领域。"); return; }
+  if (data.step === 2 && !$("question").value.trim()) { alert("请先写下你最想弄清楚的问题。"); return; }
+  if (data.step === 6 && data.drawn.length < 3) { alert("请先从 78 张牌中选满三张。"); return; }
+  setStep(data.step + 1);
+};
+$("backBtn").onclick = () => setStep(Math.max(1, data.step - 1));
+
+/* ---------- Step 7: Distinct Themed Consultation Card PNG ---------- */
+const themes = {
+  "感情与亲密关系": { style: "rose", bg: "#f9edf0", bg2: "#f3dfe5", ink: "#6d3b49", accent: "#d498a7", gold: "#c7a46c", title: "LOVE & RELATIONSHIPS" },
+  "职业与职场": { style: "gold", bg: "#0f162b", bg2: "#182342", ink: "#f5f1e8", accent: "#d4b47a", gold: "#e8d3a7", title: "CAREER & WORK" },
+  "学业与留学": { style: "vine", bg: "#eef2e8", bg2: "#e1e9d8", ink: "#3f5337", accent: "#88a179", gold: "#b8a06e", title: "EDUCATION & STUDIES" },
+  "家庭与人际": { style: "vine", bg: "#f2ece1", bg2: "#e8dfd0", ink: "#624b35", accent: "#a39171", gold: "#c4a36e", title: "FAMILY & CONNECTIONS" },
+  "个人成长与自我探索": { style: "gold", bg: "#141831", bg2: "#21264b", ink: "#f6f3ee", accent: "#cfc1e2", gold: "#d4b47a", title: "SELF-DISCOVERY" },
+  "选择与人生转折": { style: "gold", bg: "#0d1326", bg2: "#172240", ink: "#f6f3ee", accent: "#9fb5d6", gold: "#d4b47a", title: "LIFE DECISIONS" },
+  "金钱与事业": { style: "gold", bg: "#12182b", bg2: "#1e2740", ink: "#f6f3ee", accent: "#d9bd82", gold: "#e7cfa0", title: "FINANCE & BUSINESS" },
+  "其他 / 尚不确定": { style: "rose", bg: "#f5eef0", bg2: "#eae0e3", ink: "#56444b", accent: "#c7a7b1", gold: "#bfa06c", title: "PERSONAL CONSULTATION" }
+};
+
+function drawRoundRect(c, x, y, w, h, r) {
+  c.beginPath();
+  c.moveTo(x + r, y);
+  c.arcTo(x + w, y, x + w, y + h, r);
+  c.arcTo(x + w, y + h, x, y + h, r);
+  c.arcTo(x, y + h, x, y, r);
+  c.arcTo(x, y, x + w, y, r);
+  c.closePath();
+}
+
+function drawEightStar(c, cx, cy, outerR, innerR, color) {
+  c.save();
+  c.fillStyle = color;
+  c.beginPath();
+  for (let i = 0; i < 16; i++) {
+    const r = i % 2 === 0 ? outerR : innerR;
+    const a = (Math.PI * i) / 8 - Math.PI / 2;
+    const x = cx + Math.cos(a) * r;
+    const y = cy + Math.sin(a) * r;
+    i === 0 ? c.moveTo(x, y) : c.lineTo(x, y);
+  }
+  c.closePath();
+  c.fill();
+  c.restore();
+}
+
+function drawLyraConstellation(c, x, y, color) {
+  c.save();
+  c.strokeStyle = color;
+  c.fillStyle = color;
+  c.lineWidth = 1.4;
+  c.globalAlpha = 0.72;
+  const pts = [[0, 0], [34, 18], [26, 62], [-8, 52], [0, 0]];
+  c.beginPath();
+  pts.forEach(([px, py], i) => i === 0 ? c.moveTo(x + px, y + py) : c.lineTo(x + px, y + py));
+  c.stroke();
+  [[0, 0, 4], [34, 18, 2.8], [26, 62, 3], [-8, 52, 2.8]].forEach(([px, py, r]) => {
+    c.beginPath(); c.arc(x + px, y + py, r, 0, Math.PI * 2); c.fill();
+  });
+  c.restore();
+}
+
+function drawThemeCorner(c, x, y, fx, fy, t) {
+  c.save();
+  c.translate(x, y);
+  c.scale(fx ? -1 : 1, fy ? -1 : 1);
+  if (t.style === "vine") {
+    // Green theme: vines and tiny white flowers
+    c.strokeStyle = t.accent;
+    c.lineWidth = 2.4;
+    c.beginPath();
+    c.moveTo(0, 0);
+    c.bezierCurveTo(42, 10, 20, 74, 96, 92);
+    c.bezierCurveTo(132, 100, 128, 42, 88, 46);
+    c.stroke();
+    // leaves
+    [[26, 20, -0.7], [52, 46, 0.5], [82, 74, -0.5]].forEach(([lx, ly, ang]) => {
+      c.save(); c.translate(lx, ly); c.rotate(ang);
+      c.fillStyle = "rgba(136,161,121,0.35)";
+      c.beginPath(); c.ellipse(0, 0, 14, 6, 0, 0, Math.PI * 2); c.fill();
+      c.stroke(); c.restore();
+    });
+    // white tiny flowers
+    [[18, 42], [68, 26], [96, 90]].forEach(([bx, by]) => {
+      for (let k = 0; k < 5; k++) {
+        const a = (Math.PI * 2 * k) / 5;
+        c.fillStyle = "#ffffff";
+        c.beginPath(); c.arc(bx + Math.cos(a) * 6, by + Math.sin(a) * 6, 4.2, 0, Math.PI * 2); c.fill();
+      }
+      c.fillStyle = "#d9c282";
+      c.beginPath(); c.arc(bx, by, 3, 0, Math.PI * 2); c.fill();
+    });
+  } else if (t.style === "rose") {
+    // Pink theme: soft petals & pearl sheen
+    c.strokeStyle = t.accent;
+    c.lineWidth = 1.8;
+    c.beginPath(); c.moveTo(0, 0); c.quadraticCurveTo(48, 8, 92, 68); c.stroke();
+    [[34, 24, -0.4], [64, 42, 0.45], [44, 60, -0.9], [86, 70, 0.2]].forEach(([px, py, ang]) => {
+      c.save(); c.translate(px, py); c.rotate(ang);
+      const grad = c.createRadialGradient(0, -4, 1, 0, 0, 18);
+      grad.addColorStop(0, "rgba(255,255,255,0.92)");
+      grad.addColorStop(1, "rgba(212,152,167,0.42)");
+      c.fillStyle = grad;
+      c.beginPath(); c.ellipse(0, 0, 16, 9, 0, 0, Math.PI * 2); c.fill();
+      c.restore();
+    });
+    [[20, 20, 5], [76, 22, 3.8], [26, 74, 4.2]].forEach(([px, py, r]) => {
+      const pg = c.createRadialGradient(px - 1, py - 1, 1, px, py, r);
+      pg.addColorStop(0, "#ffffff"); pg.addColorStop(1, "#e2c8cf");
+      c.fillStyle = pg; c.beginPath(); c.arc(px, py, r, 0, Math.PI * 2); c.fill();
+    });
+  } else {
+    // Champagne gold midnight theme: star orbits & gold flourishes
+    c.strokeStyle = t.gold;
+    c.lineWidth = 1.6;
+    c.globalAlpha = 0.72;
+    c.beginPath(); c.arc(0, 0, 86, 0, Math.PI * 0.5); c.stroke();
+    c.setLineDash([4, 6]);
+    c.beginPath(); c.arc(0, 0, 114, 0, Math.PI * 0.5); c.stroke();
+    c.setLineDash([]);
+    drawEightStar(c, 52, 52, 12, 3.2, t.gold);
+    drawEightStar(c, 84, 24, 6, 1.8, "#f6f3ee");
+    c.globalAlpha = 1;
+  }
+  c.restore();
+}
+
+function wrapText(ctx, text, x, y, maxW, lineH, maxLines = 3) {
+  const chars = Array.from(text || "");
+  let line = "", count = 0;
+  for (const ch of chars) {
+    const test = line + ch;
+    if (ctx.measureText(test).width > maxW && line) {
+      ctx.fillText(line, x, y);
+      line = ch; y += lineH; count++;
+      if (count >= maxLines) return y;
+    } else line = test;
+  }
+  if (line) ctx.fillText(line, x, y);
+  return y + lineH;
+}
+
+function makeConsultImage() {
+  const errBox = $("cardError");
+  errBox.classList.add("hidden");
+  errBox.textContent = "";
+
+  try {
+    const saved = saveCurrentRecord();
+    const t = themes[data.category] || themes["其他 / 尚不确定"];
+    const canvas = document.createElement("canvas");
+    const c = canvas.getContext("2d");
+    if (!c) throw new Error("当前浏览器不支持 Canvas 绘图。");
+
+    const W = 1200, H = 1360;
+    canvas.width = W; canvas.height = H;
+
+    // Background gradient
+    const bgGrad = c.createLinearGradient(0, 0, W, H);
+    bgGrad.addColorStop(0, t.bg);
+    bgGrad.addColorStop(1, t.bg2);
+    c.fillStyle = bgGrad;
+    c.fillRect(0, 0, W, H);
+
+    // Subtle orbit rings in center
+    c.save();
+    c.strokeStyle = t.gold;
+    c.globalAlpha = t.style === "gold" ? 0.14 : 0.22;
+    c.lineWidth = 1.5;
+    c.beginPath(); c.ellipse(600, 210, 420, 74, -0.06, 0, Math.PI * 2); c.stroke();
+    c.restore();
+
+    // Double rounded frame
+    c.strokeStyle = t.accent; c.lineWidth = 3;
+    drawRoundRect(c, 42, 42, W - 84, H - 84, 42); c.stroke();
+    c.globalAlpha = 0.65; c.lineWidth = 1.2;
+    drawRoundRect(c, 60, 60, W - 120, H - 120, 34); c.stroke();
+    c.globalAlpha = 1;
+
+    // Theme-specific corner ornaments
+    drawThemeCorner(c, 78, 78, false, false, t);
+    drawThemeCorner(c, W - 78, 78, true, false, t);
+    drawThemeCorner(c, 78, H - 78, false, true, t);
+    drawThemeCorner(c, W - 78, H - 78, true, true, t);
+
+    // Header brand + eight-pointed star + Lyra constellation
+    drawLyraConstellation(c, 165, 118, t.gold);
+    drawEightStar(c, 600, 128, 22, 6, t.gold);
+
+    c.textAlign = "center";
+    c.fillStyle = t.gold;
+    c.font = "20px Georgia, serif";
+    c.fillText("L Y R A   T A R O T   C O N S U L T A T I O N", 600, 178);
+
+    c.fillStyle = t.ink;
+    c.font = "bold 44px Georgia, serif";
+    c.fillText(t.title, 600, 238);
+
+    c.font = "23px sans-serif";
+    c.fillText("专属塔罗咨询卡 · Cecilia", 600, 282);
+
+    c.globalAlpha = 0.82;
+    c.font = "18px sans-serif";
+    c.fillText(`编号 ${saved.id}   ·   ${saved.nickname}`, 600, 320);
+    c.globalAlpha = 1;
+
+    // Divider curve
+    c.strokeStyle = t.accent; c.lineWidth = 1.5;
+    c.beginPath(); c.moveTo(160, 354); c.quadraticCurveTo(600, 374, 1040, 354); c.stroke();
+
+    // Content sections
+    let y = 420;
+    c.textAlign = "left";
+    c.fillStyle = t.gold; c.font = "bold 22px sans-serif";
+    c.fillText("我的问题", 140, y); y += 46;
+    c.fillStyle = t.ink; c.font = "24px sans-serif";
+    y = wrapText(c, $("question").value, 140, y, 920, 38, 3); y += 26;
+
+    const bgText = [$("background").value, $("extra").value].filter(Boolean).join(" / ");
+    if (bgText.trim()) {
+      c.fillStyle = t.gold; c.font = "bold 21px sans-serif";
+      c.fillText("情况简介", 140, y); y += 40;
+      c.fillStyle = t.ink; c.font = "20px sans-serif";
+      y = wrapText(c, bgText, 140, y, 920, 34, 3); y += 26;
+    }
+
+    c.strokeStyle = t.accent; c.lineWidth = 1.2;
+    c.beginPath(); c.moveTo(140, y); c.quadraticCurveTo(600, y + 12, 1060, y); c.stroke(); y += 54;
+
+    c.fillStyle = t.gold; c.font = "bold 22px sans-serif";
+    c.fillText("线上抽牌（78张韦特塔罗）", 140, y); y += 44;
+
+    const colW = 286, gap = 31, startX = 140;
+    for (let i = 0; i < 3; i++) {
+      const x = startX + i * (colW + gap);
+      const card = data.drawn[i] || { cn: "待选", reversed: false };
+      c.fillStyle = t.style === "gold" ? "rgba(255,255,255,0.06)" : "rgba(255,255,255,0.58)";
+      drawRoundRect(c, x, y, colW, 168, 20); c.fill();
+      c.strokeStyle = t.gold; c.lineWidth = 1.6;
+      drawRoundRect(c, x, y, colW, 168, 20); c.stroke();
+
+      drawEightStar(c, x + colW / 2, y + 32, 8, 2.5, t.gold);
+      c.textAlign = "center";
+      c.fillStyle = t.style === "gold" ? "#d4b47a" : t.ink;
+      c.font = "17px sans-serif";
+      c.fillText(`0${i + 1} ${spreadPositions[i]}`, x + colW / 2, y + 66);
+
+      c.fillStyle = t.ink;
+      c.font = "bold 27px Georgia, serif";
+      c.fillText(card.cn, x + colW / 2, y + 108);
+
+      c.globalAlpha = 0.85;
+      c.font = "17px sans-serif";
+      c.fillText(card.reversed ? "逆位 · REVERSED" : "正位 · UPRIGHT", x + colW / 2, y + 144);
+      c.globalAlpha = 1;
+    }
+
+    y += 225;
+    c.strokeStyle = t.accent; c.lineWidth = 1.2;
+    c.beginPath(); c.moveTo(140, y); c.quadraticCurveTo(600, y + 10, 1060, y); c.stroke(); y += 54;
+
+    c.textAlign = "center";
+    c.fillStyle = t.gold;
+    c.font = "italic 22px Georgia, serif";
+    c.fillText("Find your light among the stars.", 600, y);
+    c.fillStyle = t.ink; c.globalAlpha = 0.72;
+    c.font = "16px sans-serif";
+    c.fillText("请保存咨询卡 PNG，并发送给咨询师 Cecilia", 600, y + 36);
+    c.globalAlpha = 1;
+
+    // Export safely via DataURL + Blob
+    const dataUrl = canvas.toDataURL("image/png");
+    if (!dataUrl || !dataUrl.startsWith("data:image/png")) {
+      throw new Error("PNG 编码失败，请尝试重新生成。");
+    }
+    data.cardDataUrl = dataUrl;
+    $("consultImage").src = dataUrl;
+
+    if (canvas.toBlob) {
+      canvas.toBlob(blob => { data.cardBlob = blob || null; }, "image/png");
+    }
+  } catch (err) {
+    errBox.textContent = "咨询卡生成失败：" + (err && err.message ? err.message : "未知错误，请点击「重新生成」重试。");
+    errBox.classList.remove("hidden");
+  }
+}
+
+$("regenCardBtn").onclick = makeConsultImage;
+
+$("downloadBtn").onclick = () => {
+  if (!data.cardDataUrl) { makeConsultImage(); }
+  if (!data.cardDataUrl) return;
+  try {
+    const a = document.createElement("a");
+    a.href = data.cardDataUrl;
+    a.download = `LYRA-咨询卡-${data.recordId || Date.now()}.png`;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+  } catch (e) {
+    alert("若当前浏览器限制自动下载，请长按上方咨询卡图片，选择「存储到照片」。");
+  }
+};
+
+$("shareBtn").onclick = async () => {
+  if (!data.cardDataUrl) makeConsultImage();
+  try {
+    let blob = data.cardBlob;
+    if (!blob) {
+      const res = await fetch(data.cardDataUrl);
+      blob = await res.blob();
+    }
+    const file = new File([blob], `LYRA-咨询卡-${data.recordId || Date.now()}.png`, { type: "image/png" });
+    if (navigator.canShare && navigator.canShare({ files: [file] })) {
+      await navigator.share({ title: "LYRA 专属塔罗咨询卡", files: [file] });
+      return;
+    }
+    alert("当前浏览器不支持直接分享图片，请点击「保存咨询卡 PNG」或长按图片保存。");
+  } catch (e) {
+    if (e && e.name !== "AbortError") {
+      alert("分享未完成，你也可以长按咨询卡图片保存到相册。");
+    }
+  }
+};
+
+/* ---------- Archive System (Complete localStorage CRUD) ---------- */
+function readArchive() {
+  try {
+    const raw = localStorage.getItem(ARCHIVE_KEY);
+    const parsed = raw ? JSON.parse(raw) : [];
+    return Array.isArray(parsed) ? parsed : [];
+  } catch {
+    return [];
+  }
+}
+function writeArchive(rows) {
+  try {
+    localStorage.setItem(ARCHIVE_KEY, JSON.stringify(rows));
+  } catch (e) {
+    alert("本地存储空间不足或被隐私模式限制，档案可能未保存，请及时导出 JSON 备份。");
+  }
+}
+function currentRecord() {
+  const id = data.recordId || ("LYRA-" + new Date().toISOString().slice(2, 10).replace(/-/g, "") + "-" + Math.floor(1000 + Math.random() * 9000));
+  const intensity = +$("intensity").value;
+  return {
+    id,
+    createdAt: new Date().toISOString(),
+    nickname: $("nickname").value.trim() || "匿名咨询者",
+    category: data.category || "未选择",
+    question: $("question").value.trim(),
+    background: $("background").value.trim(),
+    extra: $("extra").value.trim(),
+    attempts: [...data.attempts],
+    attemptMore: $("attemptMore").value.trim(),
+    intensity,
+    service: service(intensity)[0],
+    cards: data.drawn.map(c => ({ cn: c.cn, name: c.name, reversed: !!c.reversed })),
+    status: "待联系"
+  };
+}
+function saveCurrentRecord() {
+  const rows = readArchive();
+  const record = currentRecord();
+  const idx = rows.findIndex(r => r.id === record.id);
+  if (idx >= 0) rows[idx] = record;
+  else rows.unshift(record);
+  writeArchive(rows);
+  data.recordId = record.id;
+  return record;
+}
+function safeText(v) {
+  return String(v ?? "").replace(/[&<>"']/g, ch => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[ch]));
+}
+function renderArchive() {
+  const rows = readArchive();
+  const today = new Date().toISOString().slice(0, 10);
+  $("archiveTotal").textContent = rows.length;
+  $("archiveToday").textContent = rows.filter(r => (r.createdAt || "").slice(0, 10) === today).length;
+  const q = ($("archiveSearch").value || "").trim().toLowerCase();
+  const filtered = rows.filter(r => [r.id, r.nickname, r.question, r.category, r.status].join(" ").toLowerCase().includes(q));
+  $("archiveList").innerHTML = filtered.length
+    ? filtered.map(r => `<button type="button" class="option archive-item" data-id="${safeText(r.id)}" style="width:100%;text-align:left;min-height:0">
+        <div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap">
+          <strong>${safeText(r.id)} · ${safeText(r.nickname)}</strong>
+          <span style="color:#b5b0a8;font-size:11px">${safeText((r.createdAt || "").slice(0, 10))}</span>
+        </div>
+        <span>${safeText(r.category)} · ${safeText(r.service)}</span>
+        <span style="margin-top:5px">${safeText(r.question)}</span>
+      </button>`).join("")
+    : '<p class="sub">还没有档案。客户完成咨询卡后，记录会自动出现在这里。</p>';
+  $("archiveList").querySelectorAll("[data-id]").forEach(b => b.onclick = () => showRecord(b.dataset.id));
+}
+function showRecord(id) {
+  const r = readArchive().find(x => x.id === id);
+  if (!r) return;
+  $("archiveDetail").classList.remove("hidden");
+  $("detailTitle").textContent = r.id;
+  const cards = (r.cards || []).map((c, i) => `${spreadPositions[i] || ""}：${safeText(c.cn)}（${c.reversed ? "逆位" : "正位"}）`).join("<br>");
+  $("detailBody").innerHTML = `
+    <p><b>昵称：</b>${safeText(r.nickname)} <b>日期：</b>${safeText((r.createdAt || "").replace("T", " ").slice(0, 16))}</p>
+    <p><b>领域：</b>${safeText(r.category)} <b>困扰程度：</b>${safeText(r.intensity)}/10</p>
+    <p><b>核心问题：</b><br>${safeText(r.question)}</p>
+    <p><b>情况简介：</b><br>${safeText(r.background || "未填写")}</p>
+    <p><b>补充信息：</b><br>${safeText(r.extra || "未填写")}</p>
+    <p><b>已尝试：</b>${safeText((r.attempts || []).join("、") || "未填写")}</p>
+    <p><b>其他进展：</b>${safeText(r.attemptMore || "未填写")}</p>
+    <p><b>抽牌结果：</b><br>${cards || "未抽牌"}</p>
+    <p><b>推荐服务：</b>${safeText(r.service)}</p>
+    <p><b>跟进状态：</b>${safeText(r.status || "待联系")}</p>`;
+  $("deleteRecord").onclick = () => {
+    if (confirm("确定删除这条档案吗？此操作无法撤销。")) {
+      writeArchive(readArchive().filter(x => x.id !== id));
+      $("archiveDetail").classList.add("hidden");
+      renderArchive();
+    }
+  };
+}
+
+$("archiveOpen").onclick = () => { $("studioPanel").classList.add("hidden"); $("archiveView").classList.remove("hidden"); renderArchive(); };
+$("backToStudio").onclick = () => { $("archiveView").classList.add("hidden"); $("studioPanel").classList.remove("hidden"); };
+$("closeDetail").onclick = () => $("archiveDetail").classList.add("hidden");
+$("archiveSearch").oninput = renderArchive;
+$("exportJson").onclick = () => downloadData("lyra-tarot-archive-backup.json", JSON.stringify(readArchive(), null, 2), "application/json");
+$("exportCsv").onclick = () => {
+  const rows = readArchive();
+  const cols = ["id","createdAt","nickname","category","question","background","extra","attempts","attemptMore","intensity","service","cards","status"];
+  const csv = [cols.join(","), ...rows.map(r => cols.map(k => '"' + String(Array.isArray(r[k]) || typeof r[k] === "object" ? JSON.stringify(r[k]) : r[k] ?? "").replace(/"/g, '""') + '"').join(","))].join("\n");
+  downloadData("lyra-tarot-archive.csv", "\ufeff" + csv, "text/csv;charset=utf-8");
+};
+function downloadData(name, content, type) {
+  const blob = new Blob([content], { type }), url = URL.createObjectURL(blob), a = document.createElement("a");
+  a.href = url; a.download = name; document.body.appendChild(a); a.click(); a.remove(); URL.revokeObjectURL(url);
+}
+$("importJson").onchange = async e => {
+  const f = e.target.files[0]; if (!f) return;
+  try {
+    const incoming = JSON.parse(await f.text());
+    if (!Array.isArray(incoming)) throw Error();
+    const merged = readArchive();
+    incoming.forEach(r => {
+      const i = merged.findIndex(x => x.id === r.id);
+      if (i >= 0) merged[i] = r; else merged.push(r);
+    });
+    writeArchive(merged);
+    renderArchive();
+    alert("档案备份已导入。");
+  } catch {
+    alert("文件格式不正确，无法导入。");
+  }
+  e.target.value = "";
+};
+
+setStep(1);
+</script>
+</body>
+</html>
