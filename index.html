@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
-<title>LYRA Tarot Consultation Studio · Cecilia</title>
+<title>Lyra Tarot Studio</title>
 <style>
 :root{
   --bg:#0f1c16;--panel:#162720;--card:#1c3027;--ink:#f1ece2;--muted:#a9b8ae;
@@ -16,13 +16,12 @@ button{cursor:pointer}
 .shell{max-width:1020px;margin:0 auto;padding:24px 18px 64px}
 .top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:28px}
 .brand{display:flex;align-items:center;gap:12px}
-.mark{width:46px;height:46px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;background:rgba(143,166,150,.08)}
-.brand strong{display:block;font:600 16px Georgia,"Songti SC",serif;letter-spacing:.16em}
-.brand small{display:block;font-size:11px;color:var(--muted)}
+.mark{width:48px;height:48px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;background:rgba(143,166,150,.08)}
+.brand strong{display:block;font:600 16px Georgia,"Songti SC",serif;letter-spacing:.14em}
 .pill{border:1px solid var(--line);background:var(--panel);border-radius:999px;padding:8px 14px;font-size:12px}
 .hero{text-align:center;max-width:680px;margin:0 auto 22px}
 h1{font:normal clamp(28px,4.5vw,40px)/1.28 Georgia,"Songti SC",serif;margin:0 0 12px}
-.hero p{color:var(--muted);font-size:14px;margin:8px auto 0;max-width:580px}
+.hero p{color:var(--muted);font-size:14px;margin:8px auto 0;max-width:600px}
 .progress-wrap{max-width:820px;margin:0 auto 20px}
 .progress-meta{display:flex;justify-content:space-between;font-size:12px;color:var(--muted);margin-bottom:8px}
 .progress{height:2px;background:rgba(241,236,226,.14);border-radius:9px;overflow:hidden}
@@ -58,17 +57,15 @@ input[type=range]{width:100%;accent-color:var(--sage)}
 .secondary{background:transparent;border:1px solid var(--line);color:var(--muted)}
 button:disabled{opacity:.4;cursor:not-allowed}
 .hidden{display:none!important}
-.note{font-size:11.5px;color:var(--muted);text-align:center;margin-top:16px}
-/* Shuffle animation */
+.footer{font-size:12px;color:var(--muted);text-align:center;margin-top:24px}
 .shuffle-stage{position:relative;height:170px;display:flex;align-items:center;justify-content:center;margin:10px 0 14px}
-.sh-card{position:absolute;width:96px;height:152px;border-radius:10px;border:1px solid var(--sage);background:var(--card);display:grid;place-items:center;transition:transform .35s ease}
+.sh-card{position:absolute;width:96px;height:152px;border-radius:10px;border:1px solid var(--sage);background:var(--card);display:grid;place-items:center}
 .shuffling .sh-card:nth-child(1){animation:m1 .75s infinite ease-in-out}
 .shuffling .sh-card:nth-child(2){animation:m2 .72s infinite ease-in-out}
 .shuffling .sh-card:nth-child(3){animation:m3 .78s infinite ease-in-out}
 @keyframes m1{0%,100%{transform:translateX(0) rotate(0)}50%{transform:translateX(-64px) rotate(-12deg)}}
 @keyframes m2{0%,100%{transform:translateX(0) rotate(0)}50%{transform:translateX(64px) rotate(12deg)}}
 @keyframes m3{0%,100%{transform:translateY(0)}50%{transform:translateY(-14px) rotate(4deg)}}
-/* Carousel */
 .carousel-wrap{position:relative;height:310px;overflow:hidden;display:flex;align-items:center;justify-content:center;perspective:1100px}
 .c-card{position:absolute;width:162px;height:270px;cursor:pointer;transform-style:preserve-3d;transition:transform .35s ease,opacity .3s ease}
 .c-card-inner{position:relative;width:100%;height:100%;transform-style:preserve-3d;transition:transform .72s ease}
@@ -76,15 +73,18 @@ button:disabled{opacity:.4;cursor:not-allowed}
 .c-face{position:absolute;inset:0;border-radius:12px;backface-visibility:hidden;overflow:hidden;border:1px solid var(--sage)}
 .c-back{background:var(--card);display:grid;place-items:center}
 .c-front{transform:rotateY(180deg);background:#e7e1d5;color:var(--bg);display:flex;flex-direction:column}
-.c-front img{width:100%;height:calc(100% - 44px);object-fit:cover;filter:grayscale(100%) contrast(1.55) brightness(1.04)}
+.c-front img{width:100%;height:calc(100% - 44px);object-fit:cover;filter:grayscale(100%) contrast(1.45) sepia(12%)}
 .c-front.reversed img{transform:rotate(180deg)}
 .c-cap{height:44px;background:#f2ede3;border-top:1px solid rgba(15,28,22,.15);display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:11.5px}
 .c-badge{position:absolute;top:8px;right:8px;z-index:3;background:var(--rose);color:var(--bg);font-weight:600;font-size:10px;padding:2px 7px;border-radius:999px}
-.controls{display:flex;align-items:center;justify-content:center;gap:12px;margin-top:10px;flex-wrap:wrap}
+.controls{display:flex;align-items:center;justify-content:center;gap:12px;margin-top:12px;flex-wrap:wrap}
 .slots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:16px}
 .slot{border:1px dashed var(--line);border-radius:10px;padding:10px;font-size:12px;color:var(--muted);text-align:center}
 .slot.filled{border-style:solid;border-color:var(--sage);background:rgba(143,166,150,.12);color:var(--ink)}
 .consult-img{display:block;width:100%;max-width:540px;margin:16px auto 0;border-radius:12px}
+.wechat-box{margin:20px auto 0;max-width:540px;padding:20px;border:1px solid var(--line);border-radius:14px;background:var(--card);text-align:center}
+.wechat-box p{color:var(--muted);font-size:13px;margin:8px 0}
+.copy-msg{font-size:12px;color:var(--sage);min-height:18px;margin-top:8px}
 @media(max-width:620px){.grid,.slots{grid-template-columns:1fr}}
 </style>
 </head>
@@ -92,14 +92,8 @@ button:disabled{opacity:.4;cursor:not-allowed}
 <div class="shell">
   <header class="top">
     <div class="brand">
-      <div class="mark" aria-hidden="true">
-        <svg viewBox="0 0 48 48" width="32" height="32" fill="none" stroke="currentColor" stroke-width="1.3">
-          <path d="M24 7 L26.5 21.5 L41 24 L26.5 26.5 L24 41 L21.5 26.5 L7 24 L21.5 21.5 Z"/>
-          <path d="M29 31 C34 33, 38 37, 41 42"/>
-          <path d="M35 35 c2-2 4-2 5-1" stroke="var(--rose)"/>
-        </svg>
-      </div>
-      <div><strong>LYRA</strong><small>Tarot Consultation Studio · Cecilia</small></div>
+      <div class="mark" id="brandLogo" aria-hidden="true"></div>
+      <div><strong>Lyra Tarot Studio</strong></div>
     </div>
     <div><button class="pill" id="archiveOpen" type="button">咨询档案</button></div>
   </header>
@@ -152,8 +146,8 @@ button:disabled{opacity:.4;cursor:not-allowed}
         <textarea id="question" placeholder="写下此刻你想分享的内容……"></textarea>
       </div>
       <div class="field">
-        <label for="background">前因与补充（选填，沿用原第三步信息）</label>
-        <textarea id="background" style="min-height:92px" placeholder="补充时间线、关系背景或任何你想留给 Cecilia 的细节……"></textarea>
+        <label for="background">前因与补充（选填）</label>
+        <textarea id="background" style="min-height:92px" placeholder="补充时间线、关系背景或任何你想留给咨询师的细节……"></textarea>
       </div>
     </section>
 
@@ -175,7 +169,6 @@ button:disabled{opacity:.4;cursor:not-allowed}
     <section class="step hidden" id="step4">
       <div class="kicker">04 · Rating</div>
       <h2>这件事目前给你带来多大困扰？</h2>
-      <p class="sub">保留原有评分与数据结构。</p>
       <div class="range-row">
         <input id="intensity" type="range" min="1" max="10" value="5">
         <div class="score"><span id="score">5</span><small style="font:11px sans-serif;color:var(--muted)"> / 10</small></div>
@@ -187,7 +180,6 @@ button:disabled{opacity:.4;cursor:not-allowed}
     <section class="step hidden" id="step5">
       <div class="kicker">05 · Ritual Draw</div>
       <h2>洗牌后，在轮盘中选出三张牌。</h2>
-      <p class="sub">选中后原位翻转并保留标记；正面采用经典韦特图案的单色线描处理。</p>
       <div class="shuffle-stage" id="shuffleStage">
         <div class="sh-card">✦</div><div class="sh-card">✦</div><div class="sh-card">✦</div>
       </div>
@@ -214,11 +206,17 @@ button:disabled{opacity:.4;cursor:not-allowed}
     <section class="step hidden" id="step6">
       <div class="kicker">06 · Consultation Card</div>
       <h2>你的专属咨询卡</h2>
-      <p class="sub">深林绿与象牙白双线框、八芒星与藤蔓角标渲染，避免外部跨域图片污染导出。</p>
       <img id="cardPreview" class="consult-img" alt="咨询卡预览">
       <div class="controls" style="margin-top:16px">
         <button class="btn primary" id="dlCard" type="button">下载 PNG</button>
         <button class="btn secondary" id="regenCard" type="button">重新生成</button>
+      </div>
+      <div class="wechat-box">
+        <h3 style="margin:0;font:normal 22px Georgia,serif">让这份探索，继续下去。</h3>
+        <p>如果你希望进一步聊聊牌面带来的启发，或想结合自己的实际情况深入梳理，可以添加微信，与我们继续交流。</p>
+        <p style="color:var(--ink)"><strong>微信号：kxy945770125</strong></p>
+        <button class="btn primary" id="copyWechat" type="button">复制微信号，添加咨询</button>
+        <div class="copy-msg" id="copyMsg"></div>
       </div>
     </section>
 
@@ -227,11 +225,14 @@ button:disabled{opacity:.4;cursor:not-allowed}
       <button class="btn primary" id="nextBtn" type="button">继续</button>
     </div>
   </main>
-  <p class="note">LYRA · Dark Botanical Celestial Line Art</p>
+  <footer class="footer">Lyra Tarot Studio</footer>
 </div>
 
 <script>
-const KEY = "lyra_tarot_archive_v8";
+const ARCHIVE_KEY = "lyra_tarot_archive_v9";
+const SEQ_KEY = "lyra_card_seq_v1";
+const WECHAT_ID = "kxy945770125";
+const INTRO_COPY = "以塔罗为媒介，陪你探索关系、选择与内心的困惑，在纷繁的思绪中，慢慢看见自己的方向。";
 const POS = ["现状 / 核心", "阻碍 / 影响", "建议 / 走向"];
 const TOPICS = [
   ["感情与亲密关系","恋爱、暧昧、分手、复合、婚姻","heart"],
@@ -261,8 +262,19 @@ const suits = ["Wands","Cups","Swords","Pentacles"], suitsCn = ["权杖","圣杯
 const deck = majors.map((n,i)=>({name:n,cn:majorsCn[i],file:n+" (Rider-Waite Smith tarot deck).png"}));
 for(let s=0;s<4;s++)for(let r=0;r<14;r++){const n=ranks[r]+" of "+suits[s];deck.push({name:n,cn:suitsCn[s]+rankZh[r],file:n+" (Rider-Waite Smith tarot deck).png"});}
 
+function unifiedLogoSvg(size=34){
+  return `<svg viewBox="0 0 64 64" width="${size}" height="${size}" fill="none" stroke="currentColor">
+    <circle cx="32" cy="32" r="27" stroke="#8fa696" stroke-width="1" stroke-dasharray="5 3"/>
+    <path d="M9 24c9-12 29-14 44-4" stroke="#f1ece2" stroke-width=".9" stroke-linecap="round" opacity=".72"/>
+    <path d="M16 50c12 8 30 3 38-14" stroke="#8fa696" stroke-width=".9" stroke-linecap="round" opacity=".72"/>
+    <path d="M32 15 L35.2 28.8 L49 32 L35.2 35.2 L32 49 L28.8 35.2 L15 32 L28.8 28.8 Z" stroke="#f1ece2" stroke-width="1.25"/>
+    <circle cx="48" cy="18" r="2.2" stroke="#b58d93" stroke-width="1.1"/>
+  </svg>`;
+}
 const $ = id => document.getElementById(id);
-const state = {step:1,category:"",attempts:[],pool:[],picked:[],center:38,shuffling:false,recordId:null,cardUrl:""};
+$("brandLogo").innerHTML = unifiedLogoSvg(36);
+
+const state = {step:1,category:"",attempts:[],pool:[],picked:[],center:38,shuffling:false,shuffleTimer:null,recordId:null,cardUrl:""};
 
 $("categories").innerHTML = TOPICS.map(([val,desc,ic])=>`
   <button type="button" class="option" data-val="${val}">
@@ -292,9 +304,13 @@ function syncHero(n){
     $("heroTitle").textContent="在翻开牌之前，先听听你的故事。";
     $("heroSub1").textContent="在遇见答案之前，我们想先了解此刻的你。";
     $("heroSub2").textContent="最近的生活、心里的牵挂，或是那些还没来得及说出口的想法，都可以成为这段旅程的开始。";
+  }else if(n>=3&&n<=5){
+    $("heroTitle").textContent="Lyra Tarot Studio";
+    $("heroSub1").textContent=INTRO_COPY;
+    $("heroSub2").textContent="";
   }else{
-    $("heroTitle").textContent="LYRA Tarot Consultation Studio";
-    $("heroSub1").textContent="Cecilia · 植物与星辰交织的预咨询空间";
+    $("heroTitle").textContent="Lyra Tarot Studio";
+    $("heroSub1").textContent="";
     $("heroSub2").textContent="";
   }
 }
@@ -320,13 +336,14 @@ $("backBtn").onclick=()=>setStep(Math.max(1,state.step-1));
 function cardUrl(card){return "https://commons.wikimedia.org/wiki/Special:FilePath/"+encodeURIComponent(card.file)+"?width=420";}
 $("shuffleBtn").onclick=()=>{
   if(state.shuffling)return;
-  state.shuffling=true; state.picked=[]; state.center=38;
+  clearTimeout(state.shuffleTimer);
+  state.shuffling=true; state.picked=[]; state.center=38; state.recordId=null;
   $("nextBtn").classList.add("hidden");
   $("shuffleBtn").disabled=true;
   $("shuffleStage").classList.add("shuffling");
   $("drawStatus").textContent="正在洗牌……";
   document.querySelectorAll(".slot").forEach((el,i)=>{el.className="slot";el.textContent=`0${i+1} ${POS[i]}`;});
-  setTimeout(()=>{
+  state.shuffleTimer=setTimeout(()=>{
     state.pool=[...deck];
     for(let i=state.pool.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[state.pool[i],state.pool[j]]=[state.pool[j],state.pool[i]];}
     state.shuffling=false;
@@ -348,13 +365,7 @@ function renderCarousel(){
     el.style.opacity=d===0?1:.62;
     el.style.transform=`translateX(${d*92}px) translateZ(${-Math.abs(d)*55}px) scale(${1-Math.abs(d)*.1})`;
     el.innerHTML=`<div class="c-card-inner">
-      <div class="c-face c-back">
-        <svg viewBox="0 0 64 96" width="58" height="86" fill="none" stroke="#8fa696" stroke-width="1.1">
-          <rect x="6" y="6" width="52" height="84" rx="5" opacity=".7"/>
-          <path d="M32 22 L35 35 L48 38 L35 41 L32 54 L29 41 L16 38 L29 35 Z"/>
-          <path d="M38 48 C45 55, 50 65, 53 78" stroke="#b58d93"/>
-        </svg>
-      </div>
+      <div class="c-face c-back">${unifiedLogoSvg(64)}</div>
       <div class="c-face c-front${pickedObj?.reversed?" reversed":""}">
         <img src="${cardUrl(card)}" alt="${card.cn}">
         <div class="c-cap"><strong>${card.cn}</strong><span>${pickedObj?(pickedObj.reversed?"逆位":"正位"):""}</span></div>
@@ -377,40 +388,66 @@ $("pickBtn").onclick=()=>{
   if(state.picked.length===3){$("drawStatus").textContent="三张牌已选定";$("nextBtn").classList.remove("hidden");}
 };
 
-const readA=()=>{try{return JSON.parse(localStorage.getItem(KEY)||"[]");}catch{return[];}};
-const writeA=r=>localStorage.setItem(KEY,JSON.stringify(r));
+/* LY-YYYYDDMMXXX daily sequential code (localStorage only) */
+function nextCardCode(){
+  const d=new Date();
+  const YYYY=String(d.getFullYear());
+  const DD=String(d.getDate()).padStart(2,"0");
+  const MM=String(d.getMonth()+1).padStart(2,"0");
+  const dayKey=`${YYYY}${DD}${MM}`;
+  let seq={day:"",count:0};
+  try{seq=JSON.parse(localStorage.getItem(SEQ_KEY)||'{"day":"","count":0}');}catch{}
+  const n=(seq.day===dayKey?seq.count:0)+1;
+  localStorage.setItem(SEQ_KEY,JSON.stringify({day:dayKey,count:n}));
+  return `LY-${dayKey}${String(n).padStart(3,"0")}`;
+}
+
+const readA=()=>{try{return JSON.parse(localStorage.getItem(ARCHIVE_KEY)||"[]");}catch{return[];}};
+const writeA=r=>localStorage.setItem(ARCHIVE_KEY,JSON.stringify(r));
 function saveRec(){
   const rows=readA(), intensity=+$("intensity").value;
-  const rec={id:state.recordId||("LYRA-"+Date.now().toString().slice(-6)),createdAt:new Date().toISOString(),nickname:$("nickname").value.trim()||"匿名",category:state.category,question:$("question").value.trim(),background:$("background").value.trim(),attempts:state.attempts,attemptMore:$("attemptMore").value.trim(),intensity,service:service(intensity)[0],cards:state.picked.map(p=>({cn:p.cn,reversed:p.reversed}))};
+  const id=state.recordId||nextCardCode();
+  const rec={id,createdAt:new Date().toISOString(),nickname:$("nickname").value.trim()||"匿名",category:state.category,question:$("question").value.trim(),background:$("background").value.trim(),attempts:state.attempts,attemptMore:$("attemptMore").value.trim(),intensity,service:service(intensity)[0],cards:state.picked.map(p=>({cn:p.cn,reversed:p.reversed}))};
   const i=rows.findIndex(x=>x.id===rec.id); if(i>=0)rows[i]=rec; else rows.unshift(rec);
   writeA(rows); state.recordId=rec.id; return rec;
 }
 function buildCard(){
   const rec=saveRec();
-  const c=document.createElement("canvas"); c.width=1080; c.height=1280;
+  const c=document.createElement("canvas"); c.width=1080; c.height=1340;
   const ctx=c.getContext("2d");
-  ctx.fillStyle="#0f1c16"; ctx.fillRect(0,0,1080,1280);
-  ctx.strokeStyle="#8fa696"; ctx.lineWidth=2.5; ctx.strokeRect(44,44,992,1192);
-  ctx.strokeStyle="rgba(241,236,226,.35)"; ctx.lineWidth=1; ctx.strokeRect(60,60,960,1160);
+  ctx.fillStyle="#0f1c16"; ctx.fillRect(0,0,1080,1340);
+  ctx.strokeStyle="#8fa696"; ctx.lineWidth=2.4; ctx.strokeRect(44,44,992,1252);
+  ctx.strokeStyle="rgba(241,236,226,.35)"; ctx.lineWidth=1; ctx.strokeRect(60,60,960,1220);
+  ctx.strokeStyle="#f1ece2"; ctx.lineWidth=1.4;
+  ctx.beginPath(); ctx.arc(540,132,36,0,Math.PI*2); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(540,104);ctx.lineTo(548,124);ctx.lineTo(568,132);ctx.lineTo(548,140);ctx.lineTo(540,160);ctx.lineTo(532,140);ctx.lineTo(512,132);ctx.lineTo(532,124);ctx.closePath(); ctx.stroke();
   ctx.fillStyle="#f1ece2"; ctx.textAlign="center";
-  ctx.font="19px Georgia"; ctx.fillText("LYRA · BOTANICAL CELESTIAL · CECILIA",540,150);
-  ctx.font="bold 38px Georgia"; ctx.fillText(rec.category||"专属咨询卡",540,210);
-  ctx.font="18px sans-serif"; ctx.fillStyle="#a9b8ae"; ctx.fillText(`${rec.id} · ${rec.nickname}`,540,254);
-  ctx.textAlign="left"; ctx.fillStyle="#8fa696"; ctx.font="bold 22px sans-serif"; ctx.fillText("分享与问题",110,340);
-  ctx.fillStyle="#f1ece2"; ctx.font="23px sans-serif"; ctx.fillText((rec.question||"").slice(0,36),110,382);
-  ctx.fillStyle="#8fa696"; ctx.font="bold 22px sans-serif"; ctx.fillText("抽牌结果",110,490);
+  ctx.font="bold 34px Georgia"; ctx.fillText("Lyra Tarot Studio",540,224);
+  ctx.font="18px sans-serif"; ctx.fillStyle="#8fa696"; ctx.fillText(`${rec.id} · ${rec.category||"未选择"}`,540,266);
+  ctx.textAlign="left"; ctx.fillStyle="#8fa696"; ctx.font="bold 21px sans-serif"; ctx.fillText(`称呼：${rec.nickname}`,110,336);
+  ctx.fillText("分享内容",110,388);
+  ctx.fillStyle="#f1ece2"; ctx.font="23px sans-serif"; ctx.fillText((rec.question||"").slice(0,36),110,430);
+  if(rec.background){ctx.fillStyle="#a9b8ae"; ctx.font="19px sans-serif"; ctx.fillText(rec.background.slice(0,44),110,472);}
+  ctx.fillStyle="#8fa696"; ctx.font="bold 21px sans-serif"; ctx.fillText("抽取牌面",110,552);
   (rec.cards||[]).forEach((cd,i)=>{
     const x=110+i*295;
-    ctx.strokeStyle="#8fa696"; ctx.strokeRect(x,530,270,180);
-    ctx.textAlign="center"; ctx.fillStyle="#a9b8ae"; ctx.font="18px sans-serif"; ctx.fillText(POS[i],x+135,580);
-    ctx.fillStyle="#f1ece2"; ctx.font="bold 26px Georgia"; ctx.fillText(cd.cn,x+135,635);
-    ctx.fillStyle="#b58d93"; ctx.font="18px sans-serif"; ctx.fillText(cd.reversed?"逆位":"正位",x+135,678);
+    ctx.strokeStyle="#8fa696"; ctx.strokeRect(x,592,270,180);
+    ctx.textAlign="center"; ctx.fillStyle="#a9b8ae"; ctx.font="18px sans-serif"; ctx.fillText(POS[i],x+135,642);
+    ctx.fillStyle="#f1ece2"; ctx.font="bold 26px Georgia"; ctx.fillText(cd.cn,x+135,697);
+    ctx.fillStyle="#b58d93"; ctx.font="18px sans-serif"; ctx.fillText(cd.reversed?"逆位":"正位",x+135,740);
   });
-  ctx.textAlign="center"; ctx.fillStyle="#a9b8ae"; ctx.font="italic 22px Georgia"; ctx.fillText("Find your light among the stars.",540,1140);
+  ctx.textAlign="center"; ctx.fillStyle="#a9b8ae"; ctx.font="18px sans-serif";
+  ctx.fillText(`生成日期：${rec.createdAt.slice(0,10)}`,540,1135);
+  ctx.fillStyle="#f1ece2"; ctx.font="bold 22px sans-serif"; ctx.fillText(`微信号：${WECHAT_ID}`,540,1178);
+  ctx.fillStyle="#8fa696"; ctx.font="18px Georgia"; ctx.fillText("Lyra Tarot Studio",540,1222);
   state.cardUrl=c.toDataURL("image/png"); $("cardPreview").src=state.cardUrl;
 }
 $("regenCard").onclick=buildCard;
 $("dlCard").onclick=()=>{const a=document.createElement("a");a.href=state.cardUrl;a.download=`${state.recordId||"lyra"}.png`;a.click();};
+$("copyWechat").onclick=async()=>{
+  try{await navigator.clipboard.writeText(WECHAT_ID);$("copyMsg").textContent=`已复制微信号 ${WECHAT_ID}`;}
+  catch{$("copyMsg").textContent=`复制受限，请手动复制：${WECHAT_ID}`;}
+};
 
 function renderArchive(){
   const rows=readA(), today=new Date().toISOString().slice(0,10);
@@ -421,7 +458,7 @@ function renderArchive(){
   $("aList").querySelectorAll("[data-id]").forEach(b=>b.onclick=()=>{
     const r=rows.find(x=>x.id===b.dataset.id); if(!r)return;
     $("aDetail").classList.remove("hidden");
-    $("aDetail").innerHTML=`<strong>${r.id}</strong><p>昵称：${r.nickname}｜领域：${r.category}｜困扰：${r.intensity}/10</p><p>分享：${r.question}</p><p>补充：${r.background||"无"}</p>`;
+    $("aDetail").innerHTML=`<strong>${r.id}</strong><p>称呼：${r.nickname}｜领域：${r.category}｜困扰：${r.intensity}/10</p><p>分享：${r.question}</p><p>补充：${r.background||"无"}</p>`;
   });
 }
 $("archiveOpen").onclick=()=>{$("studio").classList.add("hidden");$("archiveView").classList.remove("hidden");renderArchive();};
