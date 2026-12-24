@@ -10,9 +10,9 @@
   --sage:#8fa696;--moss:#3e584a;--rose:#b58d93;--line:rgba(241,236,226,.18);
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-body{margin:0;background:radial-gradient(circle at 50% 0%,#1a2e25 0%,var(--bg) 72%);color:var(--ink);font-family:Inter,-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;line-height:1.7}
+body{margin:0;background:radial-gradient(circle at 50% 0%,#1a2e25 0%,var(--bg) 72%);color:var(--ink);font-family:Inter,-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;line-height:1.7;overflow-x:hidden}
 button,input,textarea{font:inherit;color:inherit}
-button{cursor:pointer}
+button{cursor:pointer;touch-action:manipulation}
 .shell{max-width:1020px;margin:0 auto;padding:24px 18px 64px}
 .top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:28px}
 .brand{display:flex;align-items:center;gap:12px}
@@ -58,6 +58,8 @@ input[type=range]{width:100%;accent-color:var(--sage)}
 button:disabled{opacity:.4;cursor:not-allowed}
 .hidden{display:none!important}
 .footer{font-size:12px;color:var(--muted);text-align:center;margin-top:24px}
+
+/* Shuffle */
 .shuffle-stage{position:relative;height:170px;display:flex;align-items:center;justify-content:center;margin:10px 0 14px}
 .sh-card{position:absolute;width:96px;height:152px;border-radius:10px;border:1px solid var(--sage);background:var(--card);display:grid;place-items:center}
 .shuffling .sh-card:nth-child(1){animation:m1 .75s infinite ease-in-out}
@@ -66,18 +68,63 @@ button:disabled{opacity:.4;cursor:not-allowed}
 @keyframes m1{0%,100%{transform:translateX(0) rotate(0)}50%{transform:translateX(-64px) rotate(-12deg)}}
 @keyframes m2{0%,100%{transform:translateX(0) rotate(0)}50%{transform:translateX(64px) rotate(12deg)}}
 @keyframes m3{0%,100%{transform:translateY(0)}50%{transform:translateY(-14px) rotate(4deg)}}
-.carousel-wrap{position:relative;height:310px;overflow:hidden;display:flex;align-items:center;justify-content:center;perspective:1100px}
-.c-card{position:absolute;width:162px;height:270px;cursor:pointer;transform-style:preserve-3d;transition:transform .35s ease,opacity .3s ease}
-.c-card-inner{position:relative;width:100%;height:100%;transform-style:preserve-3d;transition:transform .72s ease}
+
+/* Carousel & Mobile Fix */
+.carousel-meta{
+  display:flex;justify-content:center;gap:18px;flex-wrap:wrap;
+  max-width:420px;margin:0 auto 10px;padding:6px 14px;
+  border:1px solid var(--line);border-radius:999px;background:rgba(15,28,22,.5);
+  font-size:12.5px;color:var(--muted);
+}
+.carousel-meta strong{color:var(--ink)}
+.carousel-wrap{
+  position:relative;height:316px;width:100%;max-width:740px;margin:0 auto;
+  overflow:hidden;display:flex;align-items:center;justify-content:center;
+  perspective:1100px;touch-action:pan-y;user-select:none;-webkit-user-select:none;
+}
+.c-card{
+  position:absolute;width:162px;height:270px;cursor:pointer;
+  transform-style:preserve-3d;-webkit-transform-style:preserve-3d;
+  transition:transform .42s cubic-bezier(.22,.8,.28,1),opacity .32s ease;
+  will-change:transform,opacity;
+}
+.c-card.tap-feedback{transform:scale(.965) !important}
+.c-card-inner{
+  position:relative;width:100%;height:100%;
+  transform-style:preserve-3d;-webkit-transform-style:preserve-3d;
+  transition:transform .68s cubic-bezier(.22,.8,.28,1);
+}
 .c-card.flipped .c-card-inner{transform:rotateY(180deg)}
-.c-face{position:absolute;inset:0;border-radius:12px;backface-visibility:hidden;overflow:hidden;border:1px solid var(--sage)}
-.c-back{background:var(--card);display:grid;place-items:center}
+.c-face{
+  position:absolute;inset:0;border-radius:12px;
+  backface-visibility:hidden;-webkit-backface-visibility:hidden;
+  overflow:hidden;border:1px solid var(--sage);background:var(--card);
+}
+.c-back{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px}
+.c-num{
+  font-size:11px;letter-spacing:.14em;color:var(--sage);
+  background:rgba(15,28,22,.6);padding:2px 8px;border-radius:999px;border:1px solid var(--line);
+}
 .c-front{transform:rotateY(180deg);background:#e7e1d5;color:var(--bg);display:flex;flex-direction:column}
-.c-front img{width:100%;height:calc(100% - 44px);object-fit:cover;filter:grayscale(100%) contrast(1.45) sepia(12%)}
+.c-front img{width:100%;height:calc(100% - 46px);object-fit:cover;pointer-events:none;filter:grayscale(100%) contrast(1.45) sepia(12%)}
 .c-front.reversed img{transform:rotate(180deg)}
-.c-cap{height:44px;background:#f2ede3;border-top:1px solid rgba(15,28,22,.15);display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:11.5px}
-.c-badge{position:absolute;top:8px;right:8px;z-index:3;background:var(--rose);color:var(--bg);font-weight:600;font-size:10px;padding:2px 7px;border-radius:999px}
-.controls{display:flex;align-items:center;justify-content:center;gap:12px;margin-top:12px;flex-wrap:wrap}
+.c-cap{
+  height:46px;background:#f2ede3;border-top:1px solid rgba(15,28,22,.15);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  font-size:11.5px;line-height:1.2;padding:2px 4px;
+}
+.c-cap .front-num{font-size:10px;color:#526158}
+.c-badge{
+  position:absolute;top:8px;right:8px;z-index:4;
+  background:var(--rose);color:var(--bg);font-weight:600;
+  font-size:10px;padding:2px 8px;border-radius:999px;pointer-events:none;
+}
+.controls{display:flex;flex-direction:column;align-items:center;gap:12px;margin-top:14px;width:100%}
+.slider-row{display:flex;align-items:center;justify-content:center;gap:12px;width:100%;max-width:420px;margin:0 auto}
+.slider-row input[type=range]{flex:1 1 auto;min-width:0;margin:0}
+.nav-btn{width:42px;height:42px;flex:0 0 42px;padding:0;display:grid;place-items:center;font-size:20px;line-height:1}
+.pick-row{display:flex;justify-content:center;width:100%}
+.pick-row .btn{min-width:168px}
 .slots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:16px}
 .slot{border:1px dashed var(--line);border-radius:10px;padding:10px;font-size:12px;color:var(--muted);text-align:center}
 .slot.filled{border-style:solid;border-color:var(--sage);background:rgba(143,166,150,.12);color:var(--ink)}
@@ -85,7 +132,12 @@ button:disabled{opacity:.4;cursor:not-allowed}
 .wechat-box{margin:20px auto 0;max-width:540px;padding:20px;border:1px solid var(--line);border-radius:14px;background:var(--card);text-align:center}
 .wechat-box p{color:var(--muted);font-size:13px;margin:8px 0}
 .copy-msg{font-size:12px;color:var(--sage);min-height:18px;margin-top:8px}
-@media(max-width:620px){.grid,.slots{grid-template-columns:1fr}}
+@media(max-width:620px){
+  .grid,.slots{grid-template-columns:1fr}
+  .carousel-wrap{height:292px}
+  .c-card{width:146px;height:244px}
+  .panel{padding:20px 14px}
+}
 </style>
 </head>
 <body>
@@ -183,19 +235,29 @@ button:disabled{opacity:.4;cursor:not-allowed}
       <div class="shuffle-stage" id="shuffleStage">
         <div class="sh-card">✦</div><div class="sh-card">✦</div><div class="sh-card">✦</div>
       </div>
-      <div style="text-align:center;margin-bottom:12px">
+      <div style="text-align:center;margin-bottom:14px">
         <button class="btn primary" id="shuffleBtn" type="button">开始洗牌（78张）</button>
         <span id="drawStatus" style="margin-left:10px;font-size:12.5px;color:var(--muted)">尚未洗牌</span>
       </div>
+
       <div id="carouselBox" class="hidden">
+        <div class="carousel-meta">
+          <span>当前：<strong id="cardCounter">第39张 / 共78张</strong></span>
+          <span>已选：<strong id="pickedCounter">0 / 3 张</strong></span>
+        </div>
         <div class="carousel-wrap" id="cWrap"></div>
         <div class="controls">
-          <button class="btn secondary" id="prevBtn" type="button">‹</button>
-          <input id="slider" type="range" min="0" max="77" value="38" style="max-width:240px">
-          <button class="btn secondary" id="nextBtnCard" type="button">›</button>
-          <button class="btn primary" id="pickBtn" type="button">选中当前牌</button>
+          <div class="slider-row">
+            <button class="btn secondary nav-btn" id="prevBtn" type="button" aria-label="上一张">‹</button>
+            <input id="slider" type="range" min="0" max="77" value="38" aria-label="牌位进度条">
+            <button class="btn secondary nav-btn" id="nextBtnCard" type="button" aria-label="下一张">›</button>
+          </div>
+          <div class="pick-row">
+            <button class="btn primary" id="pickBtn" type="button">选择这张牌</button>
+          </div>
         </div>
       </div>
+
       <div class="slots">
         <div class="slot" id="s0">01 现状 / 核心</div>
         <div class="slot" id="s1">02 阻碍 / 影响</div>
@@ -208,8 +270,10 @@ button:disabled{opacity:.4;cursor:not-allowed}
       <h2>你的专属咨询卡</h2>
       <img id="cardPreview" class="consult-img" alt="咨询卡预览">
       <div class="controls" style="margin-top:16px">
-        <button class="btn primary" id="dlCard" type="button">下载 PNG</button>
-        <button class="btn secondary" id="regenCard" type="button">重新生成</button>
+        <div class="pick-row" style="gap:10px;flex-wrap:wrap">
+          <button class="btn primary" id="dlCard" type="button">下载 PNG</button>
+          <button class="btn secondary" id="regenCard" type="button">重新生成</button>
+        </div>
       </div>
       <div class="wechat-box">
         <h3 style="margin:0;font:normal 22px Georgia,serif">让这份探索，继续下去。</h3>
@@ -334,6 +398,20 @@ $("nextBtn").onclick=()=>{
 $("backBtn").onclick=()=>setStep(Math.max(1,state.step-1));
 
 function cardUrl(card){return "https://commons.wikimedia.org/wiki/Special:FilePath/"+encodeURIComponent(card.file)+"?width=420";}
+
+/* ---------- Carousel, Fixed 1-78 IDs, Anti-Accidental-Tap ---------- */
+const TAP_MAX_MS = 280, TAP_MAX_MOVE = 10;
+let ptr = null, pickLock = false, swipeCooldown = false;
+
+function initDeckPool(){
+  const arr = deck.map((c, idx) => ({ ...c, cardNo: idx + 1 }));
+  for(let i = arr.length - 1; i > 0; i--){
+    const j = Math.floor(Math.random() * (i + 1));
+    [arr[i], arr[j]] = [arr[j], arr[i]];
+  }
+  state.pool = arr;
+}
+
 $("shuffleBtn").onclick=()=>{
   if(state.shuffling)return;
   clearTimeout(state.shuffleTimer);
@@ -344,49 +422,150 @@ $("shuffleBtn").onclick=()=>{
   $("drawStatus").textContent="正在洗牌……";
   document.querySelectorAll(".slot").forEach((el,i)=>{el.className="slot";el.textContent=`0${i+1} ${POS[i]}`;});
   state.shuffleTimer=setTimeout(()=>{
-    state.pool=[...deck];
-    for(let i=state.pool.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[state.pool[i],state.pool[j]]=[state.pool[j],state.pool[i]];}
+    initDeckPool();
     state.shuffling=false;
     $("shuffleBtn").disabled=false;
     $("shuffleStage").classList.remove("shuffling");
-    $("drawStatus").textContent="已洗牌，请左右滑动并选中 3 张";
+    $("drawStatus").textContent="已洗牌，左右滑动或短按牌面选牌";
     $("carouselBox").classList.remove("hidden");
     renderCarousel();
   },1400);
 };
+
+function updatePickControls(){
+  const total = state.pool.length || 78;
+  const curCard = state.pool[state.center];
+  const curNo = curCard ? curCard.cardNo : (state.center + 1);
+  $("cardCounter").textContent = `第${curNo}张 / 共${total}张`;
+  $("pickedCounter").textContent = `${state.picked.length} / 3 张`;
+  $("slider").value = state.center;
+  $("prevBtn").disabled = state.center <= 0;
+  $("nextBtnCard").disabled = state.center >= total - 1;
+
+  const isPicked = state.picked.some(p => p.slot === state.center);
+  const pickBtn = $("pickBtn");
+  if(state.picked.length >= 3){
+    pickBtn.disabled = true;
+    pickBtn.textContent = "三张牌已选满";
+  }else if(isPicked){
+    pickBtn.disabled = true;
+    pickBtn.textContent = "此牌已选中";
+  }else{
+    pickBtn.disabled = false;
+    pickBtn.textContent = "选择这张牌";
+  }
+}
+
+function selectCurrentCard(slot){
+  if(pickLock || !state.pool.length) return;
+  if(state.picked.length >= 3 || state.picked.some(p => p.slot === slot)) return;
+  pickLock = true;
+  const order = state.picked.length;
+  const reversed = Math.random() < 0.5;
+  const card = state.pool[slot];
+  state.picked.push({ ...card, slot, order, reversed });
+  const el = $(`s${order}`);
+  el.classList.add("filled");
+  el.textContent = `0${order+1} ${POS[order]}：第${card.cardNo}张 ${card.cn}（${reversed ? "逆位" : "正位"}）`;
+  renderCarousel();
+  if(state.picked.length === 3){
+    $("drawStatus").textContent = "三张牌已选定";
+    $("nextBtn").classList.remove("hidden");
+  }
+  setTimeout(() => { pickLock = false; }, 180);
+}
+
+function bindCardTap(el, index, isCenter){
+  el.addEventListener("pointerdown", e => {
+    if(e.pointerType === "mouse" && e.button !== 0) return;
+    ptr = { id: e.pointerId, x: e.clientX, y: e.clientY, t: performance.now(), moved: false };
+    if(isCenter) el.classList.add("tap-feedback");
+  });
+  el.addEventListener("pointermove", e => {
+    if(!ptr || ptr.id !== e.pointerId) return;
+    if(Math.hypot(e.clientX - ptr.x, e.clientY - ptr.y) > TAP_MAX_MOVE){
+      ptr.moved = true;
+      el.classList.remove("tap-feedback");
+    }
+  });
+  const finish = e => {
+    el.classList.remove("tap-feedback");
+    if(!ptr || ptr.id !== e.pointerId) return;
+    const dt = performance.now() - ptr.t;
+    const moved = ptr.moved;
+    ptr = null;
+    if(swipeCooldown || moved || dt > TAP_MAX_MS) return;
+    if(index !== state.center){
+      state.center = index;
+      renderCarousel();
+    }else if(isCenter){
+      selectCurrentCard(index);
+    }
+  };
+  el.addEventListener("pointerup", finish);
+  el.addEventListener("pointercancel", () => { el.classList.remove("tap-feedback"); ptr = null; });
+}
+
 function renderCarousel(){
-  const wrap=$("cWrap"); wrap.innerHTML="";
-  state.pool.forEach((card,i)=>{
-    const d=i-state.center; if(Math.abs(d)>4)return;
-    const pickedObj=state.picked.find(p=>p.slot===i);
-    const el=document.createElement("div");
-    el.className="c-card"+(pickedObj?" flipped":"");
-    el.style.zIndex=20-Math.abs(d);
-    el.style.opacity=d===0?1:.62;
-    el.style.transform=`translateX(${d*92}px) translateZ(${-Math.abs(d)*55}px) scale(${1-Math.abs(d)*.1})`;
-    el.innerHTML=`<div class="c-card-inner">
-      <div class="c-face c-back">${unifiedLogoSvg(64)}</div>
-      <div class="c-face c-front${pickedObj?.reversed?" reversed":""}">
-        <img src="${cardUrl(card)}" alt="${card.cn}">
-        <div class="c-cap"><strong>${card.cn}</strong><span>${pickedObj?(pickedObj.reversed?"逆位":"正位"):""}</span></div>
-      </div>
-    </div>${pickedObj?`<div class="c-badge">已选 ${pickedObj.order+1}</div>`:""}`;
-    el.onclick=()=>{state.center=i;$("slider").value=i;renderCarousel();};
+  const wrap = $("cWrap");
+  wrap.innerHTML = "";
+  const isMobile = window.innerWidth <= 620;
+  const stepX = isMobile ? 74 : 96;
+  state.pool.forEach((card, i) => {
+    const d = i - state.center;
+    if(Math.abs(d) > 4) return;
+    const pickedObj = state.picked.find(p => p.slot === i);
+    const el = document.createElement("div");
+    el.className = "c-card" + (pickedObj ? " flipped" : "");
+    el.style.zIndex = String(20 - Math.abs(d));
+    el.style.opacity = d === 0 ? "1" : String(Math.max(0.32, 0.72 - Math.abs(d) * 0.1));
+    el.style.transform = `translate3d(${d * stepX}px, ${Math.abs(d) * 6}px, ${-Math.abs(d) * 55}px) scale(${1 - Math.abs(d) * 0.11})`;
+    el.innerHTML = `
+      <div class="c-card-inner">
+        <div class="c-face c-back">
+          ${unifiedLogoSvg(isMobile ? 54 : 64)}
+          <div class="c-num">第${card.cardNo}张</div>
+        </div>
+        <div class="c-face c-front${pickedObj?.reversed ? " reversed" : ""}">
+          <img src="${cardUrl(card)}" alt="${card.cn}">
+          <div class="c-cap">
+            <strong>${card.cn}</strong>
+            <span class="front-num">第${card.cardNo}张 · ${pickedObj ? (pickedObj.reversed ? "逆位" : "正位") : ""}</span>
+          </div>
+        </div>
+      </div>${pickedObj ? `<div class="c-badge">已选 ${pickedObj.order + 1}</div>` : ""}`;
+    bindCardTap(el, i, d === 0);
     wrap.appendChild(el);
   });
-  $("slider").value=state.center;
+  updatePickControls();
 }
-$("prevBtn").onclick=()=>{if(!state.pool.length)return;state.center=Math.max(0,state.center-1);renderCarousel();};
-$("nextBtnCard").onclick=()=>{if(!state.pool.length)return;state.center=Math.min(77,state.center+1);renderCarousel();};
-$("slider").oninput=e=>{if(!state.pool.length)return;state.center=+e.target.value;renderCarousel();};
-$("pickBtn").onclick=()=>{
-  if(!state.pool.length||state.picked.length>=3||state.picked.some(p=>p.slot===state.center))return;
-  const order=state.picked.length, reversed=Math.random()<0.5;
-  state.picked.push({...state.pool[state.center],slot:state.center,order,reversed});
-  const s=$(`s${order}`); s.classList.add("filled"); s.textContent=`0${order+1} ${POS[order]}：${state.pool[state.center].cn}（${reversed?"逆位":"正位"}）`;
-  renderCarousel();
-  if(state.picked.length===3){$("drawStatus").textContent="三张牌已选定";$("nextBtn").classList.remove("hidden");}
-};
+
+/* Keep existing touch swipe navigation */
+let touchStartX = 0, touchStartY = 0;
+const cWrap = $("cWrap");
+cWrap.addEventListener("touchstart", e => {
+  touchStartX = e.touches[0].clientX;
+  touchStartY = e.touches[0].clientY;
+}, { passive: true });
+cWrap.addEventListener("touchend", e => {
+  if(!state.pool.length) return;
+  const dx = e.changedTouches[0].clientX - touchStartX;
+  const dy = e.changedTouches[0].clientY - touchStartY;
+  if(Math.abs(dx) > 28 && Math.abs(dx) > Math.abs(dy)){
+    swipeCooldown = true;
+    const jump = Math.max(1, Math.min(4, Math.round(Math.abs(dx) / 68)));
+    if(dx < 0) state.center = Math.min(state.pool.length - 1, state.center + jump);
+    else state.center = Math.max(0, state.center - jump);
+    renderCarousel();
+    setTimeout(() => { swipeCooldown = false; }, 200);
+  }
+}, { passive: true });
+
+$("prevBtn").onclick = () => { if(!state.pool.length) return; state.center = Math.max(0, state.center - 1); renderCarousel(); };
+$("nextBtnCard").onclick = () => { if(!state.pool.length) return; state.center = Math.min(state.pool.length - 1, state.center + 1); renderCarousel(); };
+$("slider").oninput = e => { if(!state.pool.length) return; state.center = +e.target.value; renderCarousel(); };
+$("pickBtn").onclick = () => selectCurrentCard(state.center);
+window.addEventListener("resize", () => { if(state.pool.length && state.step === 5) renderCarousel(); });
 
 /* LY-YYYYDDMMXXX daily sequential code (localStorage only) */
 function nextCardCode(){
@@ -407,7 +586,7 @@ const writeA=r=>localStorage.setItem(ARCHIVE_KEY,JSON.stringify(r));
 function saveRec(){
   const rows=readA(), intensity=+$("intensity").value;
   const id=state.recordId||nextCardCode();
-  const rec={id,createdAt:new Date().toISOString(),nickname:$("nickname").value.trim()||"匿名",category:state.category,question:$("question").value.trim(),background:$("background").value.trim(),attempts:state.attempts,attemptMore:$("attemptMore").value.trim(),intensity,service:service(intensity)[0],cards:state.picked.map(p=>({cn:p.cn,reversed:p.reversed}))};
+  const rec={id,createdAt:new Date().toISOString(),nickname:$("nickname").value.trim()||"匿名",category:state.category,question:$("question").value.trim(),background:$("background").value.trim(),attempts:state.attempts,attemptMore:$("attemptMore").value.trim(),intensity,service:service(intensity)[0],cards:state.picked.map(p=>({cardNo:p.cardNo,cn:p.cn,reversed:p.reversed}))};
   const i=rows.findIndex(x=>x.id===rec.id); if(i>=0)rows[i]=rec; else rows.unshift(rec);
   writeA(rows); state.recordId=rec.id; return rec;
 }
@@ -432,9 +611,9 @@ function buildCard(){
   (rec.cards||[]).forEach((cd,i)=>{
     const x=110+i*295;
     ctx.strokeStyle="#8fa696"; ctx.strokeRect(x,592,270,180);
-    ctx.textAlign="center"; ctx.fillStyle="#a9b8ae"; ctx.font="18px sans-serif"; ctx.fillText(POS[i],x+135,642);
+    ctx.textAlign="center"; ctx.fillStyle="#a9b8ae"; ctx.font="18px sans-serif"; ctx.fillText(`${POS[i]}`,x+135,642);
     ctx.fillStyle="#f1ece2"; ctx.font="bold 26px Georgia"; ctx.fillText(cd.cn,x+135,697);
-    ctx.fillStyle="#b58d93"; ctx.font="18px sans-serif"; ctx.fillText(cd.reversed?"逆位":"正位",x+135,740);
+    ctx.fillStyle="#b58d93"; ctx.font="18px sans-serif"; ctx.fillText(`第${cd.cardNo||""}张 · ${cd.reversed?"逆位":"正位"}`,x+135,740);
   });
   ctx.textAlign="center"; ctx.fillStyle="#a9b8ae"; ctx.font="18px sans-serif";
   ctx.fillText(`生成日期：${rec.createdAt.slice(0,10)}`,540,1135);
