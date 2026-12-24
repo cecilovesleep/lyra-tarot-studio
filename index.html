@@ -16,7 +16,7 @@ button{cursor:pointer;touch-action:manipulation}
 .shell{max-width:1020px;margin:0 auto;padding:24px 18px 64px}
 .top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:28px}
 .brand{display:flex;align-items:center;gap:12px}
-.mark{width:48px;height:48px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;background:rgba(143,166,150,.08)}
+.mark{width:48px;height:48px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;background:rgba(143,166,150,.08);overflow:hidden}
 .brand strong{display:block;font:600 16px Georgia,"Songti SC",serif;letter-spacing:.14em}
 .pill{border:1px solid var(--line);background:var(--panel);border-radius:999px;padding:8px 14px;font-size:12px}
 .hero{text-align:center;max-width:680px;margin:0 auto 22px}
@@ -61,7 +61,7 @@ button:disabled{opacity:.4;cursor:not-allowed}
 
 /* Shuffle Stack & Long-Press */
 .shuffle-stage{position:relative;height:184px;display:flex;align-items:center;justify-content:center;margin:10px auto 10px;max-width:260px;cursor:pointer;user-select:none;-webkit-user-select:none;touch-action:none}
-.sh-card{position:absolute;width:104px;height:164px;border-radius:11px;border:1px solid var(--sage);background:linear-gradient(160deg,#22392f,#16261f);box-shadow:0 10px 22px rgba(0,0,0,.28);display:grid;place-items:center;transition:transform .35s ease}
+.sh-card{position:absolute;width:104px;height:164px;border-radius:11px;border:1px solid var(--sage);background:linear-gradient(160deg,#22392f,#16261f);box-shadow:0 10px 22px rgba(0,0,0,.28);display:grid;place-items:center;overflow:hidden;transition:transform .35s ease}
 .sh-card:nth-child(1){transform:translate3d(-16px,7px,-16px) rotate(-7deg);opacity:.78}
 .sh-card:nth-child(2){transform:translate3d(-8px,4px,-10px) rotate(-3.5deg);opacity:.88}
 .sh-card:nth-child(3){transform:translate3d(8px,-2px,-6px) rotate(3.5deg);opacity:.92}
@@ -80,23 +80,23 @@ button:disabled{opacity:.4;cursor:not-allowed}
 @keyframes m5{0%,100%{transform:translate3d(0,0,0) rotate(0)}50%{transform:translate3d(0,-18px,0) rotate(3deg)}}
 .hold-hint{text-align:center;font-size:11.5px;color:var(--muted);margin-bottom:10px}
 
-/* Carousel Smooth GPU Alternation */
+/* Carousel (1-78 Slot Positioning + Borderless Color Rider-Waite Front) */
 .carousel-meta{display:flex;justify-content:center;gap:18px;flex-wrap:wrap;max-width:420px;margin:0 auto 10px;padding:6px 14px;border:1px solid var(--line);border-radius:999px;background:rgba(15,28,22,.5);font-size:12.5px;color:var(--muted)}
 .carousel-meta strong{color:var(--ink)}
-.carousel-wrap{position:relative;height:316px;width:100%;max-width:740px;margin:0 auto;overflow:hidden;display:flex;align-items:center;justify-content:center;perspective:1100px;touch-action:pan-y;user-select:none;-webkit-user-select:none}
-.c-card{position:absolute;width:162px;height:270px;cursor:pointer;transform-style:preserve-3d;-webkit-transform-style:preserve-3d;transition:transform .26s cubic-bezier(.22,.8,.28,1),opacity .2s ease;will-change:transform,opacity}
-.c-card.dragging{transition:none !important}
+.carousel-wrap{position:relative;height:316px;width:100%;max-width:740px;margin:0 auto;overflow:hidden;display:flex;align-items:center;justify-content:center;perspective:1100px;user-select:none;-webkit-user-select:none}
+.c-card{position:absolute;width:162px;height:270px;cursor:pointer;transform-style:preserve-3d;-webkit-transform-style:preserve-3d;transition:transform .28s cubic-bezier(.22,.8,.28,1),opacity .22s ease;will-change:transform,opacity}
 .c-card.tap-feedback{transform:scale(.965) !important}
 .c-card-inner{position:relative;width:100%;height:100%;transform-style:preserve-3d;-webkit-transform-style:preserve-3d;transition:transform .62s cubic-bezier(.22,.8,.28,1)}
 .c-card.flipped .c-card-inner{transform:rotateY(180deg)}
 .c-face{position:absolute;inset:0;border-radius:12px;backface-visibility:hidden;-webkit-backface-visibility:hidden;overflow:hidden;border:1px solid var(--sage);background:var(--card)}
-.c-back{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px}
-.c-num{font-size:11px;letter-spacing:.14em;color:var(--sage);background:rgba(15,28,22,.6);padding:2px 8px;border-radius:999px;border:1px solid var(--line)}
-.c-front{transform:rotateY(180deg);background:#e7e1d5;color:var(--bg);display:flex;flex-direction:column}
-.c-front img{width:100%;height:calc(100% - 46px);object-fit:cover;pointer-events:none;filter:grayscale(100%) contrast(1.45) sepia(12%)}
-.c-front.reversed img{transform:rotate(180deg)}
-.c-cap{height:46px;background:#f2ede3;border-top:1px solid rgba(15,28,22,.15);display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:11.5px;line-height:1.2;padding:2px 4px}
-.c-cap .front-num{font-size:10px;color:#526158}
+.c-back{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:10px}
+.c-num{font-size:11px;letter-spacing:.14em;color:var(--sage);background:rgba(15,28,22,.72);padding:2px 8px;border-radius:999px;border:1px solid var(--line)}
+.c-front{transform:rotateY(180deg);background:#162720;color:var(--ink);display:flex;flex-direction:column;border-color:rgba(241,236,226,.25)}
+.c-art{position:relative;flex:1 1 auto;overflow:hidden;background:#162720}
+.c-art img{width:100%;height:100%;object-fit:cover;pointer-events:none;transform:scale(1.12);transform-origin:center}
+.c-front.reversed .c-art img{transform:scale(1.12) rotate(180deg)}
+.c-cap{height:46px;background:rgba(15,28,22,.94);border-top:1px solid rgba(241,236,226,.14);display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:11.5px;line-height:1.2;padding:2px 4px}
+.c-cap .front-num{font-size:10px;color:var(--muted)}
 .c-badge{position:absolute;top:8px;right:8px;z-index:4;background:var(--rose);color:var(--bg);font-weight:600;font-size:10px;padding:2px 8px;border-radius:999px;pointer-events:none}
 .controls{display:flex;flex-direction:column;align-items:center;gap:12px;margin-top:14px;width:100%}
 .slider-row{display:flex;align-items:center;justify-content:center;gap:12px;width:100%;max-width:420px;margin:0 auto}
@@ -226,7 +226,7 @@ button:disabled{opacity:.4;cursor:not-allowed}
 
       <div id="carouselBox" class="hidden">
         <div class="carousel-meta">
-          <span>当前：<strong id="cardCounter">第39张 / 共78张</strong></span>
+          <span>位置：<strong id="cardCounter">第39张 / 共78张</strong></span>
           <span>已选：<strong id="pickedCounter">0 / 3 张</strong></span>
         </div>
         <div class="carousel-wrap" id="cWrap"></div>
@@ -259,7 +259,7 @@ button:disabled{opacity:.4;cursor:not-allowed}
           <button class="btn secondary" id="regenCard" type="button">重新生成</button>
         </div>
       </div>
-        <div class="wechat-box">
+      <div class="wechat-box">
         <h3 style="margin:0 0 12px;font:normal 22px Georgia,serif">你的专属咨询入口已开启 ✦</h3>
         <p>感谢您选择Lyra Tarot Studio</p>
         <p>请添加微信 kxy945770125，发送您的订单信息，即可进行专属咨询</p>
@@ -282,6 +282,7 @@ button:disabled{opacity:.4;cursor:not-allowed}
 const ARCHIVE_KEY = "lyra_tarot_archive_v9";
 const SEQ_KEY = "lyra_card_seq_v1";
 const WECHAT_ID = "kxy945770125";
+const LOGO_SRC = "./logo.png";
 const INTRO_COPY = "以塔罗为媒介，陪你探索关系、选择与内心的困惑，在纷繁的思绪中，慢慢看见自己的方向。";
 const POS = ["现状 / 核心", "阻碍 / 影响", "建议 / 走向"];
 const TOPICS = [
@@ -313,17 +314,11 @@ const deck = majors.map((n,i)=>({name:n,cn:majorsCn[i],file:n+" (Rider-Waite Smi
 for(let s=0;s<4;s++)for(let r=0;r<14;r++){const n=ranks[r]+" of "+suits[s];deck.push({name:n,cn:suitsCn[s]+rankZh[r],file:n+" (Rider-Waite Smith tarot deck).png"});}
 
 function unifiedLogoSvg(size=34){
-  return `<svg viewBox="0 0 64 64" width="${size}" height="${size}" fill="none" stroke="currentColor">
-    <circle cx="32" cy="32" r="27" stroke="#8fa696" stroke-width="1" stroke-dasharray="5 3"/>
-    <path d="M9 24c9-12 29-14 44-4" stroke="#f1ece2" stroke-width=".9" stroke-linecap="round" opacity=".72"/>
-    <path d="M16 50c12 8 30 3 38-14" stroke="#8fa696" stroke-width=".9" stroke-linecap="round" opacity=".72"/>
-    <path d="M32 15 L35.2 28.8 L49 32 L35.2 35.2 L32 49 L28.8 35.2 L15 32 L28.8 28.8 Z" stroke="#f1ece2" stroke-width="1.25"/>
-    <circle cx="48" cy="18" r="2.2" stroke="#b58d93" stroke-width="1.1"/>
-  </svg>`;
+  return `<img src="${LOGO_SRC}" alt="Lyra Tarot Studio Logo" width="${size}" height="${size}" style="width:${size}px;height:${size}px;object-fit:cover;border-radius:50%;display:block">`;
 }
 const $ = id => document.getElementById(id);
-$("brandLogo").innerHTML = unifiedLogoSvg(36);
-document.querySelectorAll(".sh-card").forEach(el => { el.innerHTML = unifiedLogoSvg(46); });
+$("brandLogo").innerHTML = unifiedLogoSvg(46);
+document.querySelectorAll(".sh-card").forEach(el => { el.innerHTML = unifiedLogoSvg(96); });
 
 const state = {step:1,category:"",attempts:[],pool:[],picked:[],center:38,shuffling:false,shuffleTimer:null,recordId:null,cardUrl:""};
 
@@ -384,15 +379,15 @@ $("nextBtn").onclick=()=>{
 };
 $("backBtn").onclick=()=>setStep(Math.max(1,state.step-1));
 
-function cardUrl(card){return "https://commons.wikimedia.org/wiki/Special:FilePath/"+encodeURIComponent(card.file)+"?width=420";}
+function cardUrl(card){return "https://commons.wikimedia.org/wiki/Special:FilePath/"+encodeURIComponent(card.file)+"?width=480";}
 
-/* ---------- Shuffle Stack Long-Press + Smooth Pooled Carousel ---------- */
+/* ---------- Shuffle Stack Long-Press + Carousel (Position 1-78 decoupled from card content) ---------- */
 const TAP_MAX_MS = 280, TAP_MAX_MOVE = 10, LONG_PRESS_MS = 550;
-let ptr = null, pickLock = false, swipeCooldown = false, holdTimer = null, holdTriggered = false;
+let ptr = null, pickLock = false, holdTimer = null, holdTriggered = false;
 let cardNodes = [];
 
-function initDeckPool(){
-  const arr = deck.map((c, idx) => ({ ...c, cardNo: idx + 1 }));
+function shuffleDeckContent(){
+  const arr = deck.map(c => ({ ...c }));
   for(let i = arr.length - 1; i > 0; i--){
     const j = Math.floor(Math.random() * (i + 1));
     [arr[i], arr[j]] = [arr[j], arr[i]];
@@ -412,15 +407,15 @@ function startShuffle(){
   $("holdHint").textContent = "牌组洗牌中，请稍候";
   document.querySelectorAll(".slot").forEach((el,i)=>{el.className="slot";el.textContent=`0${i+1} ${POS[i]}`;});
   state.shuffleTimer = setTimeout(()=>{
-    initDeckPool();
+    shuffleDeckContent();
     state.shuffling = false;
     $("shuffleBtn").disabled = false;
     $("shuffleStage").classList.remove("shuffling");
-    $("drawStatus").textContent = "已洗牌，左右滑动或短按牌面选牌";
+    $("drawStatus").textContent = "已洗牌，请用进度条或左右按键定位，点击选牌";
     $("holdHint").textContent = "可再次长按牌叠重新洗牌";
     $("carouselBox").classList.remove("hidden");
     mountCarouselPool();
-    applyCarouselPositions(0, false);
+    applyCarouselPositions();
   }, 1400);
 }
 
@@ -451,9 +446,8 @@ shuffleStage.addEventListener("pointerleave", cancelHold);
 
 function updatePickControls(){
   const total = state.pool.length || 78;
-  const curCard = state.pool[state.center];
-  const curNo = curCard ? curCard.cardNo : (state.center + 1);
-  $("cardCounter").textContent = `第${curNo}张 / 共${total}张`;
+  const slotPos = state.center + 1;
+  $("cardCounter").textContent = `第${slotPos}张 / 共${total}张`;
   $("pickedCounter").textContent = `${state.picked.length} / 3 张`;
   $("slider").value = state.center;
   $("prevBtn").disabled = state.center <= 0;
@@ -466,24 +460,25 @@ function updatePickControls(){
     pickBtn.textContent = "三张牌已选满";
   }else if(isPicked){
     pickBtn.disabled = true;
-    pickBtn.textContent = "此牌已选中";
+    pickBtn.textContent = "此位置已选";
   }else{
     pickBtn.disabled = false;
     pickBtn.textContent = "选择这张牌";
   }
 }
 
-function selectCurrentCard(slot){
+function selectSlot(slot){
   if(pickLock || !state.pool.length) return;
   if(state.picked.length >= 3 || state.picked.some(p => p.slot === slot)) return;
   pickLock = true;
   const order = state.picked.length;
   const reversed = Math.random() < 0.5;
   const card = state.pool[slot];
-  state.picked.push({ ...card, slot, order, reversed });
+  const position = slot + 1;
+  state.picked.push({ ...card, slot, position, order, reversed });
   const el = $(`s${order}`);
   el.classList.add("filled");
-  el.textContent = `0${order+1} ${POS[order]}：第${card.cardNo}张 ${card.cn}（${reversed ? "逆位" : "正位"}）`;
+  el.textContent = `0${order+1} ${POS[order]}：${card.cn}（${reversed ? "逆位" : "正位"} · 第${position}位）`;
   syncCardFaces();
   updatePickControls();
   if(state.picked.length === 3){
@@ -498,23 +493,26 @@ function mountCarouselPool(){
   wrap.innerHTML = "";
   cardNodes = [];
   const isMobile = window.innerWidth <= 620;
-  const logoSize = isMobile ? 54 : 64;
+  const logoSize = isMobile ? 104 : 118;
 
   for(let slot = 0; slot < state.pool.length; slot++){
     const card = state.pool[slot];
+    const posNo = slot + 1;
     const el = document.createElement("div");
     el.className = "c-card";
     el.innerHTML = `
       <div class="c-card-inner">
         <div class="c-face c-back">
           ${unifiedLogoSvg(logoSize)}
-          <div class="c-num">第${card.cardNo}张</div>
+          <div class="c-num">第${posNo}张</div>
         </div>
         <div class="c-face c-front">
-          <img loading="lazy" src="${cardUrl(card)}" alt="${card.cn}">
+          <div class="c-art">
+            <img loading="lazy" src="${cardUrl(card)}" alt="${card.cn}">
+          </div>
           <div class="c-cap">
             <strong>${card.cn}</strong>
-            <span class="front-num">第${card.cardNo}张</span>
+            <span class="front-num">第${posNo}张</span>
           </div>
         </div>
       </div>`;
@@ -537,12 +535,12 @@ function mountCarouselPool(){
       const dt = performance.now() - ptr.t;
       const moved = ptr.moved;
       ptr = null;
-      if(swipeCooldown || moved || dt > TAP_MAX_MS) return;
+      if(moved || dt > TAP_MAX_MS) return;
       if(slot !== state.center){
         state.center = slot;
-        applyCarouselPositions(0, false);
+        applyCarouselPositions();
       }else{
-        selectCurrentCard(slot);
+        selectSlot(slot);
       }
     };
     el.addEventListener("pointerup", finish);
@@ -557,12 +555,13 @@ function mountCarouselPool(){
 function syncCardFaces(){
   cardNodes.forEach((el, slot) => {
     const card = state.pool[slot];
+    const posNo = slot + 1;
     const pickedObj = state.picked.find(p => p.slot === slot);
     el.classList.toggle("flipped", Boolean(pickedObj));
     const front = el.querySelector(".c-front");
     const capSpan = el.querySelector(".front-num");
     front.classList.toggle("reversed", Boolean(pickedObj?.reversed));
-    capSpan.textContent = `第${card.cardNo}张 · ${pickedObj ? (pickedObj.reversed ? "逆位" : "正位") : ""}`;
+    capSpan.textContent = `第${posNo}张 · ${pickedObj ? (pickedObj.reversed ? "逆位" : "正位") : ""}`;
     let badge = el.querySelector(".c-badge");
     if(pickedObj){
       if(!badge){ badge = document.createElement("div"); badge.className = "c-badge"; el.appendChild(badge); }
@@ -573,20 +572,18 @@ function syncCardFaces(){
   });
 }
 
-function applyCarouselPositions(dragOffsetPx = 0, isDragging = false){
+function applyCarouselPositions(){
   if(!cardNodes.length) return;
   const isMobile = window.innerWidth <= 620;
   const stepX = isMobile ? 74 : 96;
-  const shiftIdx = -dragOffsetPx / stepX;
 
   cardNodes.forEach((el, slot) => {
-    const rawD = slot - state.center + shiftIdx;
+    const rawD = slot - state.center;
     if(Math.abs(rawD) > 4.2){
       if(!el.classList.contains("hidden")) el.classList.add("hidden");
       return;
     }
     el.classList.remove("hidden");
-    el.classList.toggle("dragging", isDragging);
     const absD = Math.abs(rawD);
     el.style.zIndex = String(Math.max(1, Math.round(25 - absD * 4)));
     el.style.opacity = String(Math.max(0.26, 1 - absD * 0.16));
@@ -595,56 +592,11 @@ function applyCarouselPositions(dragOffsetPx = 0, isDragging = false){
   updatePickControls();
 }
 
-/* Smooth 1-step swipe without skipping cards */
-let touchStartX = 0, touchStartY = 0, dragging = false, lastDragX = 0, rafId = 0;
-const cWrap = $("cWrap");
-cWrap.addEventListener("touchstart", e => {
-  if(!state.pool.length) return;
-  touchStartX = e.touches[0].clientX;
-  touchStartY = e.touches[0].clientY;
-  lastDragX = 0;
-  dragging = false;
-}, { passive: true });
-
-cWrap.addEventListener("touchmove", e => {
-  if(!state.pool.length) return;
-  const dx = e.touches[0].clientX - touchStartX;
-  const dy = e.touches[0].clientY - touchStartY;
-  if(Math.abs(dx) > 10 && Math.abs(dx) > Math.abs(dy)){
-    dragging = true;
-    ptr = null;
-    lastDragX = Math.max(-130, Math.min(130, dx));
-    if(!rafId){
-      rafId = requestAnimationFrame(() => {
-        rafId = 0;
-        applyCarouselPositions(lastDragX, true);
-      });
-    }
-  }
-}, { passive: true });
-
-cWrap.addEventListener("touchend", () => {
-  if(!state.pool.length) return;
-  if(rafId){ cancelAnimationFrame(rafId); rafId = 0; }
-  if(dragging && Math.abs(lastDragX) > 26){
-    swipeCooldown = true;
-    state.center = lastDragX < 0
-      ? Math.min(state.pool.length - 1, state.center + 1)
-      : Math.max(0, state.center - 1);
-    applyCarouselPositions(0, false);
-    setTimeout(() => { swipeCooldown = false; }, 160);
-  }else if(dragging){
-    applyCarouselPositions(0, false);
-  }
-  dragging = false;
-  lastDragX = 0;
-}, { passive: true });
-
-$("prevBtn").onclick = () => { if(!state.pool.length) return; state.center = Math.max(0, state.center - 1); applyCarouselPositions(0, false); };
-$("nextBtnCard").onclick = () => { if(!state.pool.length) return; state.center = Math.min(state.pool.length - 1, state.center + 1); applyCarouselPositions(0, false); };
-$("slider").oninput = e => { if(!state.pool.length) return; state.center = Math.max(0, Math.min(state.pool.length - 1, Math.round(+e.target.value))); applyCarouselPositions(0, false); };
-$("pickBtn").onclick = () => selectCurrentCard(state.center);
-window.addEventListener("resize", () => { if(state.pool.length && state.step === 5) applyCarouselPositions(0, false); });
+$("prevBtn").onclick = () => { if(!state.pool.length) return; state.center = Math.max(0, state.center - 1); applyCarouselPositions(); };
+$("nextBtnCard").onclick = () => { if(!state.pool.length) return; state.center = Math.min(state.pool.length - 1, state.center + 1); applyCarouselPositions(); };
+$("slider").oninput = e => { if(!state.pool.length) return; state.center = Math.max(0, Math.min(state.pool.length - 1, Math.round(+e.target.value))); applyCarouselPositions(); };
+$("pickBtn").onclick = () => selectSlot(state.center);
+window.addEventListener("resize", () => { if(state.pool.length && state.step === 5) applyCarouselPositions(); });
 
 /* LY-YYYYDDMMXXX daily sequential code (localStorage only) */
 function nextCardCode(){
@@ -665,7 +617,7 @@ const writeA=r=>localStorage.setItem(ARCHIVE_KEY,JSON.stringify(r));
 function saveRec(){
   const rows=readA(), intensity=+$("intensity").value;
   const id=state.recordId||nextCardCode();
-  const rec={id,createdAt:new Date().toISOString(),nickname:$("nickname").value.trim()||"匿名",category:state.category,question:$("question").value.trim(),background:$("background").value.trim(),attempts:state.attempts,attemptMore:$("attemptMore").value.trim(),intensity,service:service(intensity)[0],cards:state.picked.map(p=>({cardNo:p.cardNo,cn:p.cn,reversed:p.reversed}))};
+  const rec={id,createdAt:new Date().toISOString(),nickname:$("nickname").value.trim()||"匿名",category:state.category,question:$("question").value.trim(),background:$("background").value.trim(),attempts:state.attempts,attemptMore:$("attemptMore").value.trim(),intensity,service:service(intensity)[0],cards:state.picked.map(p=>({position:p.position,cn:p.cn,reversed:p.reversed}))};
   const i=rows.findIndex(x=>x.id===rec.id); if(i>=0)rows[i]=rec; else rows.unshift(rec);
   writeA(rows); state.recordId=rec.id; return rec;
 }
@@ -689,10 +641,10 @@ function buildCard(){
   ctx.fillStyle="#8fa696"; ctx.font="bold 21px sans-serif"; ctx.fillText("抽取牌面",110,552);
   (rec.cards||[]).forEach((cd,i)=>{
     const x=110+i*295;
-    ctx.strokeStyle="#8fa696"; ctx.strokeRect(x,592,270,180);
-    ctx.textAlign="center"; ctx.fillStyle="#a9b8ae"; ctx.font="18px sans-serif"; ctx.fillText(`${POS[i]}`,x+135,642);
-    ctx.fillStyle="#f1ece2"; ctx.font="bold 26px Georgia"; ctx.fillText(cd.cn,x+135,697);
-    ctx.fillStyle="#b58d93"; ctx.font="18px sans-serif"; ctx.fillText(`第${cd.cardNo||""}张 · ${cd.reversed?"逆位":"正位"}`,x+135,740);
+    ctx.strokeStyle="#8fa696"; ctx.strokeRect(x,592,270,210);
+    ctx.textAlign="center"; ctx.fillStyle="#a9b8ae"; ctx.font="18px sans-serif"; ctx.fillText(`${POS[i]}`,x+135,638);
+    ctx.fillStyle="#f1ece2"; ctx.font="bold 24px Georgia"; ctx.fillText(cd.cn,x+135,698);
+    ctx.fillStyle="#b58d93"; ctx.font="18px sans-serif"; ctx.fillText(`${cd.reversed?"逆位":"正位"} · 第${cd.position||""}位`,x+135,754);
   });
   ctx.textAlign="center"; ctx.fillStyle="#a9b8ae"; ctx.font="18px sans-serif";
   ctx.fillText(`生成日期：${rec.createdAt.slice(0,10)}`,540,1135);
